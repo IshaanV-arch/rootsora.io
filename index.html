@@ -24,7 +24,6 @@ body {
   background-size: 18px 18px, 36px 36px;
   color: var(--maroon); line-height:1.7;
 }
-.hidden { display:none !important; }
 header {
   background: rgba(250,245,232,.96); border-bottom:1px solid var(--border);
   padding:16px 5%; display:flex; justify-content:space-between; align-items:center;
@@ -39,12 +38,6 @@ nav button {
   padding:9px 12px; border-radius:9px; cursor:pointer; font-weight:700;
 }
 nav button:hover, nav button.active { color:var(--terracotta); background:#efe1c8; }
-.auth-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.join {
-  background:var(--maroon); color:white; border:none;
-  padding:12px 18px; border-radius:5px 15px 5px 15px; font-weight:bold; cursor:pointer;
-}
-.join.ghost { background:transparent; color:var(--maroon); border:1.7px solid var(--maroon); }
 .page { display:none; min-height:75vh; }
 .page.active { display:block; }
 .container { width:min(1150px,90%); margin:auto; }
@@ -62,17 +55,17 @@ nav button:hover, nav button.active { color:var(--terracotta); background:#efe1c
 .eyebrow { color:var(--green); letter-spacing:3px; font-size:12px; font-weight:900; margin-bottom:18px; }
 h1 { font-size:clamp(42px,7vw,76px); letter-spacing:-4px; line-height:1.08; max-width:850px; margin-bottom:25px; }
 .gradient { color:var(--terracotta); }
-.subtitle { color:var(--muted); font-size:19px; max-width:650px; margin-bottom:30px; }
+.subtitle { color:var(--muted); font-size:19px; max-width:680px; margin-bottom:30px; }
 .actions { display:flex; gap:12px; flex-wrap:wrap; }
 .btn {
   border:none; padding:15px 23px; border-radius:5px 15px 5px 15px;
   background:var(--maroon); color:white; cursor:pointer; font-weight:800; font-size:15px;
 }
 .btn.secondary { background:white; color:var(--maroon); border:1px solid var(--border); }
-.btn:hover, .join:hover { transform:translateY(-2px); opacity:.9; }
+.btn:hover { transform:translateY(-2px); opacity:.9; }
 .section { padding:75px 0; }
 .section-title { font-size:37px; letter-spacing:-1.5px; margin-bottom:12px; }
-.section-desc { color:var(--muted); max-width:720px; margin-bottom:30px; }
+.section-desc { color:var(--muted); max-width:780px; margin-bottom:30px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; }
 .card {
   background:rgba(255,253,247,.94); border:1px solid var(--border);
@@ -91,19 +84,18 @@ h1 { font-size:clamp(42px,7vw,76px); letter-spacing:-4px; line-height:1.08; max-
   background:radial-gradient(circle at 90% 20%,rgba(201,154,59,.22),transparent 26%),
     linear-gradient(120deg,#54251f,#354b68);
   color:white; padding:60px; border-radius:25px; border:1px solid rgba(223,201,167,.6);
-  position:relative; overflow:hidden;
 }
-.feature-banner p { color:#e8d8c8; max-width:680px; margin:15px 0 25px; }
+.feature-banner p { color:#e8d8c8; max-width:720px; margin:15px 0 25px; }
 .feature-banner h2 { font-size:38px; }
 input, select, textarea {
   width:100%; padding:14px; border:1px solid var(--border); border-radius:10px;
   margin:8px 0 17px; font:inherit; background:white; color:var(--maroon);
 }
 label { font-size:13px; font-weight:bold; }
-.form-card { max-width:680px; background:white; padding:28px; border-radius:20px; border:1px solid var(--border); }
+.form-card { max-width:100%; background:white; padding:28px; border-radius:20px; border:1px solid var(--border); }
 .result { margin-top:15px; padding:18px; background:#fff; border:1px solid var(--border); border-radius:14px; }
 .result strong { display:block; margin-bottom:5px; }
-.result small { color:var(--muted); }
+.result small { color:var(--muted); display:block; margin-top:4px; }
 footer {
   padding:35px 5%; background:#54251f; border-top:4px solid var(--gold);
   display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:#e8d8c8;
@@ -111,29 +103,12 @@ footer {
 footer strong { color:white; font-size:20px; }
 footer a { color:var(--gold); text-decoration:none; font-weight:700; }
 .footer-note { width:100%; text-align:center; margin-top:12px; font-size:13px; letter-spacing:1px; color:var(--gold); font-weight:800; }
-.notice { color:var(--muted); font-size:12px; margin-top:15px; }
-
-/* Auth */
-.auth-dialog { border:none; border-radius:22px; padding:0; width:min(440px,94vw); box-shadow:0 25px 70px rgba(50,20,10,.28); }
-.auth-dialog::backdrop { background:rgba(35,18,10,.55); backdrop-filter:blur(3px); }
-.auth-box { padding:30px; position:relative; }
-.auth-tabs { display:flex; gap:8px; margin-bottom:22px; }
-.auth-tab {
-  flex:1; border:1px solid var(--border); background:var(--cream); color:var(--muted);
-  padding:11px; border-radius:11px; font-weight:800; cursor:pointer;
+.notice { color:var(--muted); font-size:13px; margin-top:15px; line-height:1.7; }
+.contact-box {
+  background:#efe3cb; border-left:5px solid var(--terracotta);
+  padding:18px 22px; border-radius:12px; margin:22px 0; font-size:15px; line-height:1.6;
 }
-.auth-tab.active { background:var(--maroon); color:white; border-color:var(--maroon); }
-.auth-title { font-size:26px; letter-spacing:-1px; margin-bottom:6px; }
-.auth-sub { color:var(--muted); font-size:14px; margin-bottom:20px; }
-.auth-close {
-  position:absolute; top:14px; right:14px; width:36px; height:36px; border-radius:50%;
-  border:1px solid var(--border); background:white; color:var(--maroon); font-size:17px; font-weight:900; cursor:pointer;
-}
-.auth-message { display:none; margin-top:14px; padding:12px; border-radius:10px; font-size:13px; font-weight:700; }
-.auth-message.success { display:block; background:#e7f5ec; color:var(--green); }
-.auth-message.error { display:block; background:#fdecea; color:#a3281a; }
-.auth-note { margin-top:14px; font-size:11px; color:var(--muted); text-align:center; }
-
+.contact-box strong { color:var(--maroon); }
 .shop-toolbar {
   display:grid; grid-template-columns:auto minmax(180px,240px) minmax(200px,1fr);
   gap:12px; align-items:center; margin:24px 0 8px; padding:16px;
@@ -151,8 +126,29 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
 .product-price { color:var(--green); font-size:19px; font-weight:900; margin:12px 0 4px; }
 .product-meta { color:var(--muted); font-size:12px; margin-bottom:12px; }
 .cart-line-price { display:block; color:var(--green); font-weight:800; margin-top:3px; }
-.profile-box { background:white; border:1px solid var(--border); border-radius:18px; padding:28px; margin-bottom:28px; }
-.suggestion-card { cursor:pointer; }
+
+.admin-login-box {
+  max-width:400px; margin:60px auto; background:white; padding:30px;
+  border-radius:18px; border:1px solid var(--border); text-align:center;
+}
+.admin-order {
+  background:white; border:1px solid var(--border); border-radius:14px;
+  padding:20px; margin-bottom:18px;
+}
+.admin-order h3 { margin-bottom:8px; }
+.status-badge {
+  display:inline-block; padding:4px 10px; border-radius:20px;
+  font-size:12px; font-weight:700; background:#efe3cb; color:#75402e;
+}
+.hidden-admin-link {
+  font-size:11px;
+  color:rgba(232,216,200,0.35);
+  text-decoration:none;
+  letter-spacing:1px;
+}
+.hidden-admin-link:hover {
+  color:var(--gold);
+}
 
 @media(max-width:700px) {
   header { justify-content:center; }
@@ -160,7 +156,6 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
   h1 { letter-spacing:-2px; }
   .hero { padding:75px 0; }
   .feature-banner { padding:30px; }
-  .auth-actions { width:100%; justify-content:center; }
   .shop-toolbar { grid-template-columns:1fr; }
 }
 </style>
@@ -169,53 +164,64 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
 
 <header>
   <div class="logo">🪔 ROOTSORA<span>.</span></div>
-  <nav aria-label="Primary" id="mainNav">
-    <button class="active" aria-current="page" onclick="showPage('home', this)">Home</button>
+  <nav>
+    <button class="active" onclick="showPage('home', this)">Home</button>
     <button onclick="showPage('shop', this)">Craft Shop</button>
     <button onclick="showPage('cart', this)">Craft Cart</button>
     <button onclick="showPage('providers', this)">For Providers</button>
     <button onclick="showPage('impact', this)">Heritage Impact</button>
     <button onclick="showPage('community', this)">Community</button>
   </nav>
-  <div class="auth-actions" id="authActions">
-    <button class="join ghost" onclick="openAuth('signup')">Sign up</button>
-    <button class="join" onclick="openAuth('login')">Log in</button>
-  </div>
 </header>
 
 <!-- HOME -->
 <main id="home" class="page active">
   <section class="hero">
     <div class="container">
-      <div class="eyebrow">AUTHENTIC CRAFT. LOCAL MAKERS. DIRECT TO YOU.</div>
+      <div class="eyebrow">AUTHENTIC CRAFT · LOCAL MAKERS · DIRECT TO YOU</div>
       <h1>Discover India’s<br><span class="gradient">handmade heritage.</span></h1>
-      <p class="subtitle">ROOTSORA is a pure craft marketplace. We sell only genuine handmade objects made by verified artisans. No workshops — just beautiful things you can buy and keep.</p>
+      <p class="subtitle">
+        ROOTSORA is a carefully curated marketplace dedicated exclusively to genuine handmade objects. 
+        We work directly with skilled artisans and craft communities so that every piece you see here 
+        carries the quiet mark of human hands.
+      </p>
       <div class="actions">
         <button class="btn" onclick="showPage('shop')">Browse the Craft Shop ↗</button>
         <button class="btn secondary" onclick="showPage('cart')">View your cart</button>
       </div>
     </div>
   </section>
+
   <section class="section">
     <div class="container">
       <div class="eyebrow">WHAT YOU CAN BUY</div>
       <h2 class="section-title">Nine living craft traditions.</h2>
+      <p class="section-desc">
+        Each category represents a living practice kept alive by makers across India. 
+        From the soft glow of a clay diya to the intricate patterns of hand-block-printed textiles, 
+        every object is finished by hand and priced according to the quantity or size you choose.
+      </p>
       <div class="grid">
-        <div class="card"><div class="icon">🏺</div><h3>Pottery</h3><p>Clay diyas, vases, pots, kulhads and planters.</p></div>
-        <div class="card"><div class="icon">🧵</div><h3>Handloom Weaving</h3><p>Dupattas, stoles, runners, cushion covers and sarees.</p></div>
-        <div class="card"><div class="icon">⚒️</div><h3>Metal Craft</h3><p>Brass diyas, copper bottles, bells and dokra pieces.</p></div>
-        <div class="card"><div class="icon">🎨</div><h3>Folk Painting</h3><p>Madhubani, Warli, Pattachitra, Gond and Phad art.</p></div>
-        <div class="card"><div class="icon">🪵</div><h3>Woodcarving</h3><p>Nameplates, toys, spice boxes and wall panels.</p></div>
-        <div class="card"><div class="icon">🖐️</div><h3>Block Printing</h3><p>Scarves, bedsheets, totes and fabric by the metre.</p></div>
+        <div class="card"><div class="icon">🏺</div><h3>Pottery</h3><p>Hand-shaped clay diyas, terracotta vases, traditional mud pots, reusable kulhad sets, planters and decorative wall plates.</p></div>
+        <div class="card"><div class="icon">🧵</div><h3>Handloom Weaving</h3><p>Soft cotton dupattas, woven stoles, textured table runners, cushion covers, tote bags and full handloom sarees.</p></div>
+        <div class="card"><div class="icon">⚒️</div><h3>Metal Craft</h3><p>Polished brass diyas, copper bottles, decorative bells, urli bowls, dokra-style figurines and metal wall art.</p></div>
+        <div class="card"><div class="icon">🎨</div><h3>Folk Painting</h3><p>Madhubani panels, Warli compositions, Pattachitra artworks, Gond prints, Phad paintings and folk-art bookmarks.</p></div>
+        <div class="card"><div class="icon">🪵</div><h3>Woodcarving</h3><p>Carved nameplates, traditional toys, spice boxes, wall panels, candle holders and pooja chowkis.</p></div>
+        <div class="card"><div class="icon">🖐️</div><h3>Block Printing</h3><p>Block-printed scarves, bedsheets, tote bags, tablecloths, cushion covers and fabric by the metre.</p></div>
       </div>
     </div>
   </section>
+
   <section class="section">
     <div class="container">
       <div class="feature-banner">
         <div class="eyebrow" style="color:var(--gold)">OUR ONLY PROMISE</div>
         <h2>We sell. You receive. Artisans earn.</h2>
-        <p>Every order request goes to the owner for confirmation of stock, price and shipping.</p>
+        <p>
+          ROOTSORA exists so that skilled makers can sell finished work at fair prices. 
+          Every order request is reviewed personally. We confirm stock, final pricing and shipping 
+          before anything is finalised.
+        </p>
         <button class="btn" style="background:var(--gold);color:var(--maroon)" onclick="showPage('shop')">Shop handmade pieces</button>
       </div>
     </div>
@@ -227,7 +233,10 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
   <div class="container">
     <div class="eyebrow">MADE BY HAND · ROOTED IN HERITAGE</div>
     <h1 class="section-title">The Craft <span class="gradient">Shop.</span></h1>
-    <p class="section-desc">Prices change with the quantity you choose.</p>
+    <p class="section-desc">
+      Explore finished handmade pieces across nine Indian craft traditions. 
+      Prices change according to the quantity or size you select.
+    </p>
     <div class="shop-toolbar">
       <label class="shop-filter-label" for="craftFilter">Browse by craft</label>
       <select id="craftFilter" onchange="renderShop()">
@@ -248,38 +257,38 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
   <div class="container">
     <div class="eyebrow">YOUR SELECTION</div>
     <h1 class="section-title">Craft <span class="gradient">Cart.</span></h1>
-    <div class="form-card" style="max-width:100%">
+
+    <div class="contact-box">
+      <strong>Need more details?</strong><br>
+      Email us at <strong>itsmeishaanv@gmail.com</strong>. We will reply with pricing, stock and shipping information.
+    </div>
+
+    <div class="form-card">
       <h2 class="section-title" style="font-size:28px">🛒 Items in your cart</h2>
       <div id="cartContents"></div>
-      <div id="cartCheckout" class="hidden" style="margin-top:28px">
-        <h3 style="margin-bottom:12px">Delivery & contact details</h3>
+
+      <div id="cartCheckout" style="margin-top:28px; display:none;">
+        <h3 style="margin-bottom:12px">Your details</h3>
         <label for="orderName">Full name</label>
         <input id="orderName" placeholder="Your full name">
         <label for="orderEmail">Email address</label>
         <input id="orderEmail" type="email" placeholder="you@example.com">
-        <label for="orderMobile">Mobile number (required)</label>
+        <label for="orderMobile">Mobile number</label>
         <input id="orderMobile" type="tel" placeholder="10-digit mobile number" maxlength="15">
         <label for="orderCity">City</label>
         <input id="orderCity" placeholder="Delivery city">
         <label for="orderAddress">Full delivery address</label>
         <textarea id="orderAddress" rows="3" placeholder="House / flat, street, landmark, pincode"></textarea>
-        <button class="btn" onclick="submitOrder()">Send craft order request ↗</button>
+        <button class="btn" onclick="submitOrder()">Send order request ↗</button>
       </div>
-      <div id="orderResult"></div>
-    </div>
-  </div>
-</section>
 
-<!-- PROFILE -->
-<section id="profile" class="page section">
-  <div class="container">
-    <div class="eyebrow">YOUR ROOTSORA ACCOUNT</div>
-    <h1 class="section-title">My <span class="gradient">Profile.</span></h1>
-    <div class="profile-box" id="profileInfo"><p>Loading…</p></div>
-    <h2 class="section-title" style="font-size:28px">Previous buys</h2>
-    <div id="previousBuys"><p class="notice">No orders yet.</p></div>
-    <h2 class="section-title" style="font-size:28px;margin-top:40px">Suggested for you</h2>
-    <div class="grid" id="suggestionsGrid"></div>
+      <div id="orderResult"></div>
+
+      <p class="notice">
+        This form records your order request. No payment is collected here. 
+        After submitting, you can also email the same details to <strong>itsmeishaanv@gmail.com</strong> for faster confirmation.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -288,13 +297,16 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
   <div class="container">
     <div class="eyebrow">FOR LOCAL MAKERS</div>
     <h1 class="section-title">Turn your craft into <span class="gradient">steady orders.</span></h1>
+    <p class="section-desc">
+      ROOTSORA helps artisans and small maker groups reach new buyers while keeping control over their work and pricing.
+    </p>
     <div class="grid">
-      <div class="card"><div class="icon">👤</div><h3>Create a maker profile</h3><p>Showcase your craft and pricing.</p></div>
-      <div class="card"><div class="icon">📦</div><h3>List products once</h3><p>Quantity-based prices.</p></div>
-      <div class="card"><div class="icon">📩</div><h3>Receive order requests</h3><p>Everything lands in the admin dashboard.</p></div>
-      <div class="card"><div class="icon">💰</div><h3>Track earnings</h3><p>Clear status history.</p></div>
-      <div class="card"><div class="icon">✅</div><h3>Build trust</h3><p>Verification + reviews.</p></div>
-      <div class="card"><div class="icon">🚚</div><h3>Control shipping</h3><p>You handle fulfilment.</p></div>
+      <div class="card"><div class="icon">👤</div><h3>Create a maker profile</h3><p>Showcase your craft, location, photos and quantity-based pricing.</p></div>
+      <div class="card"><div class="icon">📦</div><h3>List products once</h3><p>Upload items with clear size/quantity options and prices.</p></div>
+      <div class="card"><div class="icon">📩</div><h3>Receive order requests</h3><p>Every customer request is collected for your review.</p></div>
+      <div class="card"><div class="icon">💰</div><h3>Track earnings</h3><p>See confirmed requests and maintain clear records.</p></div>
+      <div class="card"><div class="icon">✅</div><h3>Build trust</h3><p>Verification and reviews help serious makers stand out.</p></div>
+      <div class="card"><div class="icon">🚚</div><h3>Control shipping</h3><p>You decide packaging and courier. Fulfilment stays with you.</p></div>
     </div>
   </div>
 </section>
@@ -304,13 +316,16 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
   <div class="container">
     <div class="eyebrow">MEASURING WHAT MATTERS</div>
     <h1 class="section-title">Heritage <span class="gradient">Impact.</span></h1>
+    <p class="section-desc">
+      Every purchase is a quiet act of support for the people who still practise India’s living crafts.
+    </p>
     <div class="grid">
-      <div class="card"><div class="icon">🤝</div><h3>Local income</h3><p>Money reaches the artisan.</p></div>
-      <div class="card"><div class="icon">🏺</div><h3>Crafts continue</h3><p>Demand keeps skills alive.</p></div>
-      <div class="card"><div class="icon">🌍</div><h3>Community reach</h3><p>Supports family workshops.</p></div>
-      <div class="card"><div class="icon">📊</div><h3>Transparent numbers</h3><p>Real figures in the full product.</p></div>
-      <div class="card"><div class="icon">🔄</div><h3>Repeat demand</h3><p>Easy to order again.</p></div>
-      <div class="card"><div class="icon">🛡️</div><h3>Dignity</h3><p>We sell the work itself.</p></div>
+      <div class="card"><div class="icon">🤝</div><h3>Local income</h3><p>Value is intended to reach the artisan or craft cluster that made the piece.</p></div>
+      <div class="card"><div class="icon">🏺</div><h3>Crafts continue</h3><p>Steady demand helps keep traditional skills alive and in regular use.</p></div>
+      <div class="card"><div class="icon">🌍</div><h3>Community benefit</h3><p>Orders can support households and small collectives over time.</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Transparent numbers</h3><p>We aim to show real figures of confirmed orders and maker participation.</p></div>
+      <div class="card"><div class="icon">🔄</div><h3>Repeat demand</h3><p>Quantity-based pricing makes it easy for customers to order again.</p></div>
+      <div class="card"><div class="icon">🛡️</div><h3>Dignity</h3><p>We sell the finished work itself — not performances or experiences.</p></div>
     </div>
   </div>
 </section>
@@ -321,27 +336,45 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
     <div class="eyebrow">PEOPLE, PLACE & PURPOSE</div>
     <h1 class="section-title">The ROOTSORA <span class="gradient">Community.</span></h1>
     <p class="section-desc" style="max-width:820px">
-      <strong>Motto:</strong> “Keep culture alive by letting people buy what is real.”<br><br>
-      We source mainly from craft producers and farmer-linked groups in <strong>Karnataka</strong> and <strong>Andhra Pradesh</strong>.
+      <strong>Our motto:</strong> “Keep culture alive by letting people buy what is real.”<br><br>
+      We source mainly from craft producers and farmer-linked maker groups in <strong>Karnataka</strong> and <strong>Andhra Pradesh</strong>. 
+      The goal is simple: create a fair marketplace for finished handmade objects so that skills remain economically viable.
     </p>
     <div class="grid">
-      <div class="card"><div class="icon">🏫</div><h3>Schools & colleges</h3><p>Authentic objects for display and gifting.</p></div>
-      <div class="card"><div class="icon">👨‍👩‍👧</div><h3>Families</h3><p>Meaningful festival and everyday pieces.</p></div>
-      <div class="card"><div class="icon">🏢</div><h3>Companies</h3><p>Corporate gifting with clear origin.</p></div>
-      <div class="card"><div class="icon">🏘️</div><h3>Maker communities</h3><p>Artisans in Karnataka & Andhra Pradesh.</p></div>
+      <div class="card"><div class="icon">🏫</div><h3>Schools & colleges</h3><p>Source authentic craft objects for display, gifting or cultural programmes.</p></div>
+      <div class="card"><div class="icon">👨‍👩‍👧</div><h3>Families</h3><p>Find meaningful gifts and everyday pieces that support living traditions.</p></div>
+      <div class="card"><div class="icon">🏢</div><h3>Companies</h3><p>Choose corporate gifts and décor with clear regional origin.</p></div>
+      <div class="card"><div class="icon">🏘️</div><h3>Maker communities</h3><p>Artisans and craft families form the heart of the platform.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ADMIN -->
+<!-- ADMIN PAGE (completely hidden from navigation) -->
 <section id="admin" class="page section">
   <div class="container">
     <div class="eyebrow">PRIVATE OWNER AREA</div>
     <h1 class="section-title">Admin <span class="gradient">Dashboard.</span></h1>
-    <div class="actions" style="margin-bottom:20px">
-      <button class="btn secondary" onclick="renderAdminDashboard()">Refresh requests ↻</button>
+
+    <div id="adminGate" class="admin-login-box">
+      <h2 style="margin-bottom:12px;">Owner Access</h2>
+      <p style="color:var(--muted); margin-bottom:18px;">Enter the admin password to view customer orders.</p>
+      <input type="password" id="adminPassword" placeholder="Enter password" style="text-align:center;">
+      <button class="btn" onclick="checkAdminPassword()" style="width:100%; margin-top:8px;">Enter Dashboard</button>
+      <p id="adminError" style="color:#a3281a; margin-top:12px; display:none;">Wrong password. Try again.</p>
     </div>
-    <div id="adminOrders"></div>
+
+    <div id="adminContent" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; flex-wrap:wrap; gap:12px;">
+        <p style="color:var(--muted);">All customer order requests appear below.</p>
+        <div>
+          <button class="btn secondary" onclick="loadOrders()">Refresh ↻</button>
+          <button class="btn secondary" onclick="logoutAdmin()" style="margin-left:8px;">Lock Admin</button>
+        </div>
+      </div>
+      <div id="ordersList">
+        <p>Loading orders…</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -351,268 +384,110 @@ footer a { color:var(--gold); text-decoration:none; font-weight:700; }
   <span>Contact: <a href="mailto:itsmeishaanv@gmail.com">itsmeishaanv@gmail.com</a></span>
   <span>© 2026 ROOTSORA</span>
   <div class="footer-note">* CURRENTLY A PROTOTYPE FOR IFT *</div>
+  
+  <!-- Extremely discreet admin access -->
+  <div style="width:100%; text-align:center; margin-top:18px;">
+    <a href="#" class="hidden-admin-link" onclick="showPage('admin'); return false;">Owner access</a>
+  </div>
 </footer>
 
-<!-- AUTH DIALOG -->
-<dialog class="auth-dialog" id="authDialog">
-  <div class="auth-box">
-    <button class="auth-close" onclick="closeAuth()">✕</button>
-    <div class="auth-tabs">
-      <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Log in</button>
-      <button class="auth-tab" id="signupTab" onclick="switchAuthTab('signup')">Sign up</button>
-    </div>
-    <h2 class="auth-title" id="authTitle">Welcome back</h2>
-    <p class="auth-sub" id="authSubtitle">Log in to place orders and view your profile.</p>
-
-    <form id="loginForm">
-      <label>Email address</label>
-      <input id="loginEmail" type="email" required placeholder="you@example.com">
-      <label>Password</label>
-      <input id="loginPassword" type="password" minlength="8" required placeholder="Your password">
-      <button class="btn" type="submit" style="width:100%;margin-top:8px">Log in</button>
-    </form>
-
-    <form id="signupForm" class="hidden">
-      <label>Full name</label>
-      <input id="signupName" type="text" required placeholder="Your full name">
-      <label>Email address</label>
-      <input id="signupEmail" type="email" required placeholder="you@example.com">
-      <label>Password (min 8 characters)</label>
-      <input id="signupPassword" type="password" minlength="8" required placeholder="At least 8 characters">
-      <label>I am joining as</label>
-      <select id="signupRole">
-        <option value="customer">Customer / buyer</option>
-        <option value="provider">Local maker</option>
-      </select>
-      <button class="btn" type="submit" style="width:100%;margin-top:8px">Create account</button>
-    </form>
-
-    <div class="auth-message" id="authMessage"></div>
-    <p class="auth-note">If you just signed up and received an email from Supabase, click the link inside that email first, then come back and log in.</p>
-  </div>
-</dialog>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://mmkrsmgljrbqaclzppov.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_37ntyUJ3H8nGDbAjU0ebSg_incKxRRw";
+const CART_KEY = "rootsora_cart_v10";
+const ORDERS_KEY = "rootsora_orders_v1";
+const ADMIN_PASS = "rootsora2026";
 
-const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-});
-
-const CART_KEY = "rootsora_cart_v6";
 const readCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)||"[]"); } catch { return []; } };
 const writeCart = v => localStorage.setItem(CART_KEY, JSON.stringify(v));
+const readOrders = () => { try { return JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]"); } catch { return []; } };
+const writeOrders = v => localStorage.setItem(ORDERS_KEY, JSON.stringify(v));
 const escapeHTML = v => String(v??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-let activeUser = null;
-let activeProfile = null;
-
-const authDialog = document.getElementById("authDialog");
-const loginForm = document.getElementById("loginForm");
-const signupForm = document.getElementById("signupForm");
-const authMessage = document.getElementById("authMessage");
-
-function showAuthMessage(type, msg) {
-  authMessage.className = "auth-message" + (type ? " " + type : "");
-  authMessage.textContent = msg;
-}
-function openAuth(mode) {
-  switchAuthTab(mode);
-  if (!authDialog.open) authDialog.showModal();
-}
-function closeAuth() { if (authDialog.open) authDialog.close(); }
-function switchAuthTab(mode) {
-  const isLogin = mode === "login";
-  loginForm.classList.toggle("hidden", !isLogin);
-  signupForm.classList.toggle("hidden", isLogin);
-  document.getElementById("loginTab").classList.toggle("active", isLogin);
-  document.getElementById("signupTab").classList.toggle("active", !isLogin);
-  document.getElementById("authTitle").textContent = isLogin ? "Welcome back" : "Join ROOTSORA";
-  document.getElementById("authSubtitle").textContent = isLogin
-    ? "Log in to place orders and view your profile."
-    : "Create a customer or maker account.";
-  showAuthMessage("", "");
-}
-
 function showPage(pageId, button) {
-  if (pageId === "admin" && activeProfile?.role !== "admin") {
-    alert("Admin only. Set role = admin in Supabase profiles table.");
-    return;
-  }
-  if (pageId === "profile" && !activeUser) { openAuth("login"); return; }
-
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById(pageId)?.classList.add("active");
-
-  document.querySelectorAll("nav button").forEach(b => {
-    b.classList.remove("active");
-    b.removeAttribute("aria-current");
-  });
-  if (button) {
-    button.classList.add("active");
-    button.setAttribute("aria-current", "page");
-  }
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (button) button.classList.add("active");
 
   if (pageId === "shop") renderShop();
   if (pageId === "cart") renderCart();
-  if (pageId === "profile") renderProfilePage();
-  if (pageId === "admin") renderAdminDashboard();
+  if (pageId === "admin") {
+    document.getElementById("adminGate").style.display = "block";
+    document.getElementById("adminContent").style.display = "none";
+    document.getElementById("adminPassword").value = "";
+    document.getElementById("adminError").style.display = "none";
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-async function ensureProfile(user, extra = {}) {
-  if (!user) return null;
-
-  // 1. Try to load existing profile
-  let { data, error } = await db.from("profiles")
-    .select("id, full_name, role, created_at")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (data) return data;
-
-  // 2. Create one
-  const fullName = extra.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "ROOTSORA member";
-  const requested = extra.requested_role || user.user_metadata?.requested_role || "customer";
-  const role = (user.email === "itsmeishaanv@gmail.com") ? "admin" : (requested === "provider" ? "provider" : "customer");
-
-  const { data: inserted, error: insertError } = await db.from("profiles")
-    .insert({ id: user.id, full_name: fullName, role })
-    .select("id, full_name, role, created_at")
-    .maybeSingle();
-
-  if (insertError) {
-    console.warn("Profile insert failed (this is usually RLS):", insertError.message);
-    // Still return a local profile so the UI works
-    return { id: user.id, full_name: fullName, role, created_at: new Date().toISOString() };
-  }
-  return inserted;
-}
-
-async function refreshAuthUI() {
-  const { data: { user } } = await db.auth.getUser();
-  activeUser = user || null;
-  activeProfile = activeUser ? await ensureProfile(activeUser) : null;
-  updateAuthUI();
-
-  if (activeUser && activeProfile) {
-    const nameEl = document.getElementById("orderName");
-    const emailEl = document.getElementById("orderEmail");
-    if (nameEl) nameEl.value = activeProfile.full_name || "";
-    if (emailEl) emailEl.value = activeUser.email || "";
-  }
-}
-
-function updateAuthUI() {
-  const actions = document.getElementById("authActions");
-  document.getElementById("profileNavButton")?.remove();
-  document.getElementById("adminNavButton")?.remove();
-
-  if (!activeUser) {
-    actions.innerHTML = `<button class="join ghost" onclick="openAuth('signup')">Sign up</button>
-                         <button class="join" onclick="openAuth('login')">Log in</button>`;
-    return;
-  }
-
-  const role = activeProfile?.role || "customer";
-  const roleLabel = role === "admin" ? "Owner / Admin" : role === "provider" ? "Provider" : "Customer";
-  const name = activeProfile?.full_name || activeUser.email || "Member";
-
-  actions.innerHTML = `
-    <span style="font-weight:800;color:var(--maroon)">${escapeHTML(name)} · ${roleLabel}</span>
-    <button class="join ghost" onclick="logoutUser()">Log out</button>`;
-
-  const profileBtn = document.createElement("button");
-  profileBtn.id = "profileNavButton";
-  profileBtn.textContent = "My Profile";
-  profileBtn.onclick = () => showPage("profile", profileBtn);
-  document.getElementById("mainNav").appendChild(profileBtn);
-
-  if (role === "admin") {
-    const adminBtn = document.createElement("button");
-    adminBtn.id = "adminNavButton";
-    adminBtn.textContent = "Admin Dashboard";
-    adminBtn.onclick = () => showPage("admin", adminBtn);
-    document.getElementById("mainNav").appendChild(adminBtn);
-  }
-}
-
-// LOGIN
-loginForm.addEventListener("submit", async e => {
-  e.preventDefault();
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const btn = loginForm.querySelector("button");
-  btn.disabled = true; btn.textContent = "Logging in…";
-
-  const { error } = await db.auth.signInWithPassword({ email, password });
-  btn.disabled = false; btn.textContent = "Log in";
-
-  if (error) {
-    if (error.message.toLowerCase().includes("email not confirmed")) {
-      showAuthMessage("error", "Email not confirmed yet. Open the email Supabase sent you and click the confirmation link, then try logging in again.");
-    } else {
-      showAuthMessage("error", error.message);
-    }
-    return;
-  }
-
-  await refreshAuthUI();
-  showAuthMessage("success", "Logged in successfully!");
-  setTimeout(closeAuth, 800);
-});
-
-// SIGNUP
-signupForm.addEventListener("submit", async e => {
-  e.preventDefault();
-  const name = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-  const requestedRole = document.getElementById("signupRole").value === "provider" ? "provider" : "customer";
-
-  const btn = signupForm.querySelector("button");
-  btn.disabled = true; btn.textContent = "Creating account…";
-
-  const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: { data: { full_name: name, requested_role: requestedRole } }
-  });
-
-  btn.disabled = false; btn.textContent = "Create account";
-
-  if (error) {
-    showAuthMessage("error", error.message);
-    return;
-  }
-
-  // Try to create profile immediately
-  if (data.user) {
-    await ensureProfile(data.user, { full_name: name, requested_role: requestedRole });
-  }
-
-  if (data.session) {
-    // Email confirmation is OFF → user is already logged in
-    await refreshAuthUI();
-    showAuthMessage("success", "Account created and you are logged in!");
-    setTimeout(closeAuth, 900);
+function checkAdminPassword() {
+  const input = document.getElementById("adminPassword").value;
+  if (input === ADMIN_PASS) {
+    document.getElementById("adminGate").style.display = "none";
+    document.getElementById("adminContent").style.display = "block";
+    loadOrders();
   } else {
-    // Email confirmation is ON
-    showAuthMessage("success", "Account created! Check your email inbox (and spam) for a message from Supabase. Click the confirmation link, then come back here and log in.");
+    document.getElementById("adminError").style.display = "block";
   }
-});
-
-async function logoutUser() {
-  await db.auth.signOut();
-  activeUser = null;
-  activeProfile = null;
-  updateAuthUI();
-  showPage("home");
 }
 
-/* ==================== PRODUCTS ==================== */
+function logoutAdmin() {
+  document.getElementById("adminGate").style.display = "block";
+  document.getElementById("adminContent").style.display = "none";
+  document.getElementById("adminPassword").value = "";
+}
+
+function loadOrders() {
+  const list = document.getElementById("ordersList");
+  const orders = readOrders().reverse();
+
+  if (!orders.length) {
+    list.innerHTML = `<div class="result"><p>No orders received yet.</p></div>`;
+    return;
+  }
+
+  list.innerHTML = orders.map((o, index) => `
+    <div class="admin-order">
+      <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:10px;">
+        <h3>${escapeHTML(o.name)}</h3>
+        <span class="status-badge">${escapeHTML(o.status || "New")}</span>
+      </div>
+      <small><strong>Email:</strong> ${escapeHTML(o.email)}</small>
+      <small><strong>Mobile:</strong> ${escapeHTML(o.mobile)}</small>
+      <small><strong>City:</strong> ${escapeHTML(o.city)}</small>
+      <small><strong>Address:</strong> ${escapeHTML(o.address)}</small>
+      <small><strong>Received:</strong> ${new Date(o.createdAt).toLocaleString()}</small>
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+        <strong>Items ordered:</strong>
+        ${(o.items || []).map(item => 
+          `<small>• ${escapeHTML(item.name)} (${escapeHTML(item.option)}) × ${item.quantity} — ₹${Number(item.price).toLocaleString("en-IN")} each</small>`
+        ).join("")}
+      </div>
+      <div style="margin-top:14px;">
+        <label style="font-size:12px;">Update status:</label>
+        <select onchange="updateOrderStatus(${orders.length - 1 - index}, this.value)" style="width:auto; display:inline-block; margin:0 8px 0 6px; padding:6px 10px;">
+          <option value="New" ${o.status==="New"?"selected":""}>New</option>
+          <option value="Contacted" ${o.status==="Contacted"?"selected":""}>Contacted</option>
+          <option value="Confirmed" ${o.status==="Confirmed"?"selected":""}>Confirmed</option>
+          <option value="Shipped" ${o.status==="Shipped"?"selected":""}>Shipped</option>
+          <option value="Completed" ${o.status==="Completed"?"selected":""}>Completed</option>
+          <option value="Cancelled" ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
+        </select>
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateOrderStatus(realIndex, newStatus) {
+  const orders = readOrders();
+  const originalIndex = orders.length - 1 - realIndex;
+  if (orders[originalIndex]) {
+    orders[originalIndex].status = newStatus;
+    writeOrders(orders);
+    loadOrders();
+  }
+}
+
+/* PRODUCTS DATA + CART FUNCTIONS (same as before) */
 const craftCategories = [
   { name:"Pottery", products:[
     {id:"clay-diya",category:"Pottery",name:"Clay Diyas",detail:"Hand-shaped earthen diyas",icon:"🏺",options:[{label:"Set of 4",price:120},{label:"Set of 8",price:240},{label:"Set of 12",price:340}]},
@@ -710,12 +585,12 @@ function renderShop() {
       <h3>${escapeHTML(p.name)}</h3>
       <p>${escapeHTML(p.detail)}</p>
       <div class="product-price" id="price-${p.id}">${formatINR(first.price)}</div>
-      <div class="product-meta">Price updates with quantity</div>
+      <div class="product-meta">Price updates when you change quantity / size</div>
       <label>Choose quantity / size</label>
       <select id="option-${p.id}" onchange="updateDisplayedPrice('${p.id}')">${opts}</select>
       <button class="btn" onclick="addToCart('${p.id}')">Add to craft cart +</button>
     </article>`;
-  }).join("") || '<div class="result">No items match.</div>';
+  }).join("") || '<div class="result">No items match your search.</div>';
 }
 
 function updateDisplayedPrice(id) {
@@ -752,12 +627,15 @@ function renderCart() {
   const host = document.getElementById("cartContents");
   let cart = readCart().filter(i => shopProducts.some(p => p.id === i.productId));
   writeCart(cart);
-  document.getElementById("cartCheckout").classList.toggle("hidden", cart.length === 0);
+
+  const checkout = document.getElementById("cartCheckout");
+  checkout.style.display = cart.length ? "block" : "none";
 
   if (!cart.length) {
-    host.innerHTML = "<p>Your craft cart is empty.</p>";
+    host.innerHTML = "<p>Your craft cart is empty. Go to the Craft Shop and add items.</p>";
     return;
   }
+
   const total = cart.reduce((s,i) => s + i.price * i.quantity, 0);
   host.innerHTML = cart.map(i => `
     <div class="result" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
@@ -767,18 +645,18 @@ function renderCart() {
         <small class="cart-line-price">${formatINR(i.price)} each</small>
       </div>
       <div>
-        <button class="join ghost" onclick="changeCartQuantity('${escapeHTML(i.key)}',-1)">−</button>
-        <strong style="margin:0 8px">${i.quantity}</strong>
-        <button class="join ghost" onclick="changeCartQuantity('${escapeHTML(i.key)}',1)">+</button>
+        <button class="btn secondary" style="padding:6px 12px" onclick="changeCartQuantity('${escapeHTML(i.key)}',-1)">−</button>
+        <strong style="margin:0 10px">${i.quantity}</strong>
+        <button class="btn secondary" style="padding:6px 12px" onclick="changeCartQuantity('${escapeHTML(i.key)}',1)">+</button>
       </div>
     </div>`).join("") +
-    `<div class="result"><strong>Estimated subtotal: ${formatINR(total)}</strong></div>`;
+    `<div class="result"><strong>Estimated subtotal: ${formatINR(total)}</strong>
+     <small>Final price will be confirmed by you.</small></div>`;
 }
 
-async function submitOrder() {
+function submitOrder() {
   const result = document.getElementById("orderResult");
   const cart = readCart();
-  if (!activeUser) { result.innerHTML = '<div class="result">Please log in first.</div>'; openAuth("login"); return; }
   if (!cart.length) return;
 
   const name = document.getElementById("orderName").value.trim();
@@ -788,100 +666,38 @@ async function submitOrder() {
   const address = document.getElementById("orderAddress").value.trim();
 
   if (!name || !email || !mobile || !city || !address) {
-    result.innerHTML = '<div class="result">Fill all fields including mobile number.</div>';
+    result.innerHTML = '<div class="result">Please fill all the fields.</div>';
     return;
   }
 
-  const items = cart.map(i => ({
-    product_id: i.productId, category: i.category, name: i.name,
-    option: i.option, unit_price_inr: i.price, quantity: i.quantity
-  }));
-
-  const { error } = await db.from("orders").insert({
-    user_id: activeUser.id, customer_name: name, customer_email: email,
-    mobile, city, address, items, status: "New"
+  const orders = readOrders();
+  orders.push({
+    id: Date.now(),
+    name, email, mobile, city, address,
+    items: cart.map(i => ({
+      name: i.name, option: i.option, price: i.price, quantity: i.quantity, category: i.category
+    })),
+    status: "New",
+    createdAt: new Date().toISOString()
   });
+  writeOrders(orders);
 
-  if (error) {
-    result.innerHTML = `<div class="result">Error: ${escapeHTML(error.message)}</div>`;
-    return;
-  }
   writeCart([]);
   renderCart();
-  result.innerHTML = '<div class="result"><strong>Order request sent!</strong><small>Owner will confirm and contact you.</small></div>';
-}
 
-/* PROFILE */
-async function renderProfilePage() {
-  const info = document.getElementById("profileInfo");
-  const buys = document.getElementById("previousBuys");
-  const sugg = document.getElementById("suggestionsGrid");
-
-  if (!activeUser) { info.innerHTML = "<p>Please log in.</p>"; return; }
-
-  info.innerHTML = `
-    <h3>${escapeHTML(activeProfile?.full_name || "Member")}</h3>
-    <p><strong>Email:</strong> ${escapeHTML(activeUser.email)}</p>
-    <p><strong>Role:</strong> ${escapeHTML(activeProfile?.role || "customer")}</p>
-    <p><strong>Member since:</strong> ${activeProfile?.created_at ? new Date(activeProfile.created_at).toLocaleDateString() : "—"}</p>
-  `;
-
-  buys.innerHTML = "<p>Loading…</p>";
-  const { data: orders } = await db.from("orders")
-    .select("id, items, status, created_at, city")
-    .eq("user_id", activeUser.id)
-    .order("created_at", { ascending: false });
-
-  if (!orders?.length) {
-    buys.innerHTML = '<p class="notice">No previous orders yet.</p>';
-  } else {
-    buys.innerHTML = orders.map(o => `
-      <div class="result">
-        <strong>${new Date(o.created_at).toLocaleString()}</strong>
-        <small>Status: ${escapeHTML(o.status)} · ${escapeHTML(o.city||"")}</small>
-        ${(o.items||[]).map(it => `<small>• ${escapeHTML(it.name)} (${escapeHTML(it.option)}) × ${it.quantity}</small>`).join("")}
-      </div>`).join("");
-  }
-
-  // simple suggestions
-  const popular = ["clay-diya","cotton-dupatta","brass-diya","madhubani-art","bamboo-basket","block-scarf"];
-  const suggested = shopProducts.filter(p => popular.includes(p.id)).slice(0,6);
-  sugg.innerHTML = suggested.map(p => `
-    <article class="card suggestion-card" onclick="document.getElementById('craftFilter').value='${p.category}';showPage('shop');renderShop();">
-      <div class="icon">${p.icon}</div>
-      <span class="craft-tag">${escapeHTML(p.category)}</span>
-      <h3>${escapeHTML(p.name)}</h3>
-      <div class="product-price">${formatINR(p.options[0].price)}+</div>
-    </article>`).join("");
-}
-
-/* ADMIN */
-async function renderAdminDashboard() {
-  if (activeProfile?.role !== "admin") return;
-  const host = document.getElementById("adminOrders");
-  host.innerHTML = "<p>Loading…</p>";
-  const { data, error } = await db.from("orders")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) { host.innerHTML = `<div class="result">${escapeHTML(error.message)}</div>`; return; }
-
-  host.innerHTML = data.length ? data.map(o => `
+  result.innerHTML = `
     <div class="result">
-      <strong>${escapeHTML(o.customer_name)}</strong>
-      <small>${escapeHTML(o.customer_email)} · ${escapeHTML(o.mobile||"—")} · ${escapeHTML(o.city)}</small>
-      ${(o.items||[]).map(it => `<small>• ${escapeHTML(it.name)} — ${escapeHTML(it.option)} × ${it.quantity}</small>`).join("")}
-      <small>Received: ${new Date(o.created_at).toLocaleString()} · Status: ${escapeHTML(o.status)}</small>
-    </div>`).join("") : "<p>No orders yet.</p>";
+      <strong>Order request received!</strong>
+      <small>
+        Thank you, ${escapeHTML(name)}. Your request has been saved.<br><br>
+        We will contact you soon on ${escapeHTML(mobile)} / ${escapeHTML(email)}.<br>
+        You can also reach us at <strong>itsmeishaanv@gmail.com</strong>.
+      </small>
+    </div>`;
 }
 
-// Start
-if (db) {
-  db.auth.onAuthStateChange(() => setTimeout(refreshAuthUI, 0));
-}
 renderShop();
 renderCart();
-refreshAuthUI();
 </script>
 </body>
 </html>
