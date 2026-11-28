@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOTSORA | Discover India's Living Heritage</title>
+
+<style>
+:root {
+  --maroon: #54251f;
+  --terracotta: #b85c38;
+  --gold: #c99a3b;
+  --cream: #f7f0df;
+  --white: #fffdf7;
+  --muted: #766453;
+  --border: #dfc9a7;
+  --green: #42634b;
+  --indigo: #354b68;
+  --turmeric: #dfad45;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  background-image: radial-gradient(circle at 1px 1px, rgba(184,92,56,.10) 1px, transparent 1.5px),
+    linear-gradient(135deg, rgba(201,154,59,.045) 25%, transparent 25%, transparent 75%, rgba(201,154,59,.045) 75%);
+  background-size: 18px 18px, 36px 36px;
+  color: var(--maroon);
+  line-height: 1.7;
+}
+
+.hidden {
+  display: none !important;
+}
+
+header {
+  background: rgba(250,245,232,.96);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--maroon);
+}
+
+.logo span {
+  color: var(--terracotta);
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  padding: 9px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+nav button:hover,
+nav button.active {
+  color: var(--terracotta);
+  background: #efe1c8;
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.join {
+  background: var(--maroon);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.join.ghost {
+  background: transparent;
+  color: var(--maroon);
+  border: 1.7px solid var(--maroon);
+}
+
+.page {
+  display: none;
+  min-height: 75vh;
+}
+
+.page.active {
+  display: block;
+}
+
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+.hero {
+  padding: 105px 0 90px;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(201,154,59,.28) 0, transparent 25%),
+    radial-gradient(circle at 8% 88%, rgba(53,75,104,.12) 0, transparent 24%),
+    repeating-linear-gradient(45deg, rgba(184,92,56,.035) 0 2px, transparent 2px 12px),
+    linear-gradient(120deg, #f7f0df, #fffaf0);
+}
+
+.eyebrow {
+  color: var(--green);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  letter-spacing: -4px;
+  line-height: 1.08;
+  max-width: 850px;
+  margin-bottom: 25px;
+}
+
+.gradient {
+  color: var(--terracotta);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 19px;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  padding: 15px 23px;
+  border-radius: 12px;
+  background: var(--maroon);
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.btn.secondary {
+  background: white;
+  color: var(--maroon);
+  border: 1px solid var(--border);
+}
+
+.btn:hover,
+.join:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+.section {
+  padding: 75px 0;
+}
+
+.section-title {
+  font-size: 37px;
+  letter-spacing: -1.5px;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 680px;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(91,35,24,.05);
+}
+
+.card h3 {
+  margin: 12px 0 8px;
+  font-size: 20px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: #efe1c8;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.pill {
+  display: inline-block;
+  background: #eef7df;
+  color: #557b36;
+  padding: 5px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.feature-banner {
+  background: var(--maroon);
+  color: white;
+  padding: 60px;
+  border-radius: 25px;
+}
+
+.feature-banner p {
+  color: #e8d8c8;
+  max-width: 650px;
+  margin: 15px 0 25px;
+}
+
+.feature-banner h2 {
+  font-size: 38px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 8px 0 17px;
+  font: inherit;
+  background: white;
+  color: var(--maroon);
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.form-card {
+  max-width: 680px;
+  background: white;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+
+.result {
+  margin-top: 15px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.result strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.result small {
+  color: var(--muted);
+}
+
+.match-score {
+  color: var(--green);
+  font-weight: bold;
+}
+
+footer {
+  padding: 35px 5%;
+  background: #f0e6d8;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+footer strong {
+  color: var(--maroon);
+  font-size: 20px;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+/* Login and sign-up popup */
+.auth-dialog {
+  border: none;
+  border-radius: 22px;
+  padding: 0;
+  width: min(440px, 94vw);
+  box-shadow: 0 25px 70px rgba(50, 20, 10, .28);
+}
+
+.auth-dialog::backdrop {
+  background: rgba(35, 18, 10, .55);
+  backdrop-filter: blur(3px);
+}
+
+.auth-box {
+  padding: 30px;
+  position: relative;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.auth-tab {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--muted);
+  padding: 11px;
+  border-radius: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: var(--maroon);
+  color: white;
+  border-color: var(--maroon);
+}
+
+.auth-title {
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+}
+
+.auth-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.auth-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--maroon);
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.auth-message {
+  display: none;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auth-message.success {
+  display: block;
+  background: #e7f5ec;
+  color: var(--green);
+}
+
+.auth-message.error {
+  display: block;
+  background: #fdecea;
+  color: #a3281a;
+}
+
+.auth-note {
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media(max-width:700px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .feature-banner {
+    padding: 30px;
+  }
+
+  .auth-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ROOTSORA handcrafted Indian-inspired details */
+header { box-shadow: 0 5px 22px rgba(84,37,31,.07); }
+.logo { letter-spacing: 1.5px; }
+.logo span { color: var(--gold); }
+.hero { position: relative; overflow: hidden; }
+.hero::after { content: "✺  ❋  ✺"; position: absolute; right: 5%; bottom: 12%;
+  color: rgba(184,92,56,.17); font-size: clamp(42px,7vw,90px); letter-spacing: 12px; pointer-events: none; }
+.card { background: rgba(255,253,247,.94); border-radius: 8px 22px 8px 22px;
+  border-top: 3px solid var(--gold); box-shadow: 0 12px 28px rgba(84,37,31,.07);
+  transition: transform .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(84,37,31,.12); }
+.icon { background: #efe3cb; border-radius: 50% 50% 12px 50%; }
+.btn, .join { border-radius: 5px 15px 5px 15px; }
+.feature-banner { border: 1px solid rgba(223,201,167,.6);
+  background: radial-gradient(circle at 90% 20%, rgba(201,154,59,.22), transparent 26%),
+  linear-gradient(120deg, #54251f, #354b68); position: relative; overflow: hidden; }
+.feature-banner::after { content: "✥  ✥  ✥  ✥  ✥"; display: block;
+  color: rgba(255,255,255,.18); font-size: 26px; letter-spacing: 14px; margin-top: 18px; }
+footer { border-top: 4px solid var(--gold); background: #54251f; }
+.pill { background: #efe3cb; color: #75402e; }
+
+
+/* Craft-only marketplace */
+.craft-intro{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:18px 20px;margin:22px 0 28px;border:1px solid var(--border);border-left:5px solid var(--terracotta);border-radius:14px;background:rgba(255,253,247,.78)}
+.craft-intro strong{color:var(--maroon)} .craft-intro span{color:var(--muted)}
+.craft-experience-grid .card{display:flex;flex-direction:column;align-items:flex-start}
+.craft-experience-grid .btn{margin-top:auto}
+.craft-tag{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;background:#efe3cb;color:#75402e;font-size:11px;font-weight:800;letter-spacing:.06em;margin:10px 0}
+.product-price{color:var(--green);font-size:19px;font-weight:900;margin:12px 0 4px}
+.product-meta{color:var(--muted);font-size:12px;margin-bottom:12px}
+.shop-toolbar{display:grid;grid-template-columns:auto minmax(180px,240px) minmax(200px,1fr);gap:12px;align-items:center;margin:24px 0 8px;padding:16px;background:rgba(255,253,247,.78);border:1px solid var(--border);border-radius:14px}
+.shop-toolbar select,.shop-toolbar input{width:100%;margin:0;padding:12px;border:1px solid var(--border);border-radius:9px;background:#fffdf7;color:var(--maroon)}
+.shop-filter-label{font-weight:800}.shop-count{color:var(--muted);font-size:13px;margin:10px 2px 18px}
+.cart-line-price{display:block;color:var(--green);font-weight:800;margin-top:3px}
+.match-card{margin-top:14px;padding:16px;background:#fffdf7;border:1px solid var(--border);border-radius:12px}
+.match-card h3{margin:4px 0}.match-card p{margin:6px 0 12px}
+@media(max-width:700px){.shop-toolbar{grid-template-columns:1fr}}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🪔 ROOTSORA<span>.</span></div>
+
+  <nav aria-label="Primary">
+    <button class="active" aria-current="page" onclick="showPage('home', this)">Home</button>
+    <button onclick="showPage('experiences', this)">Craft Experiences</button>
+    <button onclick="showPage('shop', this)">Craft Shop & Cart</button>
+    <button onclick="showPage('providers', this)">For Providers</button>
+    <button onclick="showPage('discovery', this)">ExperienceMatch</button>
+    <button onclick="showPage('booking', this)">Book</button>
+    <button onclick="showPage('impact', this)">Heritage Impact</button>
+    <button onclick="showPage('community', this)">Community</button>
+  </nav>
+
+  <div class="auth-actions" id="authActions">
+    <button class="join ghost" onclick="openAuth('signup')">Sign up</button>
+    <button class="join" onclick="openAuth('login')">Log in</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<main id="home" class="page active">
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">AUTHENTIC CULTURE. LOCAL COMMUNITIES.</div>
+
+      <h1>
+        Discover India’s<br>
+        <span class="gradient">living heritage.</span>
+      </h1>
+
+      <p class="subtitle">
+        ROOTSORA connects travellers, families, schools, and companies with verified artisans,
+        craft communities, and makers preserving India's living heritage.
+      </p>
+
+      <div class="actions">
+        <button class="btn" onclick="showPage('discovery')">
+          Find an experience ↗
+        </button>
+
+        <button class="btn secondary" onclick="showPage('experiences')">
+          Explore experiences
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">THE ROOTSORA ECOSYSTEM</div>
+      <h2 class="section-title">One platform. Many cultural journeys.</h2>
+
+      <p class="section-desc">
+        Bringing cultural discovery, trusted local providers, safe bookings,
+        and community impact together.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🏺</div>
+          <h3>Craft Workshops</h3>
+          <p>Learn pottery, weaving, block printing, and traditional crafts directly from artisans.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🚶</div>
+          <h3>Heritage Walks</h3>
+          <p>Explore historic neighbourhoods through stories told by knowledgeable local guides.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎭</div>
+          <h3>Artisan-Made Crafts</h3>
+          <p>Discover handmade objects, textiles, art, and everyday pieces created by skilled artisans.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="feature-banner">
+        <div class="eyebrow" style="color:var(--gold)">OUR BIGGER VISION</div>
+        <h2>Keep culture alive. Create local opportunity.</h2>
+        <p>
+          ROOTSORA helps local culture become a source of dignified income while giving visitors
+          meaningful, authentic experiences beyond ordinary sightseeing.
+        </p>
+        <button class="btn" style="background:var(--gold); color:var(--maroon)"
+          onclick="showPage('discovery')">
+          Find an experience
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CRAFT EXPERIENCES -->
+<section id="experiences" class="page section">
+  <div class="container">
+    <div class="eyebrow">DISCOVER · LEARN · MAKE</div>
+    <h1 class="section-title">Craft <span class="gradient">Experiences.</span></h1>
+    <p class="section-desc">Go beyond shopping. Meet skilled artisans, learn the stories behind their craft, and try traditional techniques in guided, hands-on workshops.</p>
+    <div class="craft-intro"><strong>Two ways to support every craft:</strong><span>Shop finished handmade pieces, or book an experience to learn how they are made.</span></div>
+    <div class="grid craft-experience-grid" id="craftExperienceCards"></div>
+    <p class="notice">Workshop listings are sample concepts. The artisan, location, price, schedule, and availability must be confirmed before a real booking is accepted.</p>
+  </div>
+</section>
+
+<!-- PROVIDERS -->
+<section id="providers" class="page section">
+  <div class="container">
+    <div class="eyebrow">FOR LOCAL PROVIDERS</div>
+    <h1 class="section-title">Turn your craft into <span class="gradient">opportunity.</span></h1>
+
+    <p class="section-desc">
+      ROOTSORA helps artisans, guides, home cooks, folk artists, and heritage homestay hosts
+      reach new audiences while retaining stronger control over their work.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">👤</div>
+        <h3>Create a profile</h3>
+        <p>Showcase your craft, story, location, photos, pricing, and availability.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📅</div>
+        <h3>Manage bookings</h3>
+        <p>Accept enquiries, confirm dates, and manage guest groups in one place.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">💰</div>
+        <h3>Track earnings</h3>
+        <p>See confirmed bookings and payout information transparently.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Build trust</h3>
+        <p>Complete verification and collect guest reviews to strengthen your profile.</p>
+      </div>
+    </div>
+
+    <p class="notice">
+      Provider onboarding, verification, payments, and messaging require a connected backend in the full product.
+    </p>
+  </div>
+</section>
+
+<!-- EXPERIENCE MATCHING -->
+<section id="discovery" class="page section">
+  <div class="container">
+    <div class="eyebrow">PERSONALISED CULTURAL DISCOVERY</div>
+    <h1 class="section-title">ExperienceMatch <span class="gradient">Crafts.</span></h1>
+
+    <p class="section-desc">
+      Tell us what you enjoy, where you are, and who is coming along. ExperienceMatch suggests craft workshops that fit your interests.
+    </p>
+
+    <div class="form-card">
+      <label for="interest">Which craft interests you?</label>
+      <select id="interest">
+        <option value="All">Surprise me — any craft</option>
+        <option>Pottery</option><option>Handloom Weaving</option><option>Metal Craft</option>
+        <option>Folk Painting</option><option>Woodcarving</option><option>Block Printing</option>
+        <option>Embroidery & Needlecraft</option><option>Bamboo & Cane Craft</option><option>Stone Craft</option>
+      </select>
+
+      <label for="city">Your city</label>
+      <input id="city" placeholder="Example: Jaipur">
+
+      <label for="groupSize">Number of guests</label>
+      <input id="groupSize" type="number" min="1" value="2">
+
+      <label for="notes">What would you like to experience?</label>
+      <textarea id="notes" rows="3"
+        placeholder="Example: I would love to try pottery, make a small diya, and learn about the artisan's techniques."></textarea>
+
+      <button class="btn" onclick="findExperiences()">
+        Find matching experiences ↗
+      </button>
+
+      <div id="matchResults"></div>
+
+      <p class="notice">
+        Demo mode: results use sample data and do not represent real providers or availability.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="page section">
+  <div class="container">
+    <div class="eyebrow">PLAN YOUR CULTURAL JOURNEY</div>
+    <h1 class="section-title">Book an <span class="gradient">experience.</span></h1>
+
+    <p class="section-desc">
+      Select an experience, choose a date, and submit a booking request.
+Sign in first. Your request will be securely saved to the ROOTSORA database and shown in the owner's dashboard.
+    </p>
+
+    <div class="form-card">
+      <label for="bookingExperience">Experience</label>
+      <select id="bookingExperience">
+        <option>Pottery Workshop</option><option>Handloom Weaving Experience</option>
+        <option>Metal Craft Workshop</option><option>Folk Painting Workshop</option>
+        <option>Woodcarving Workshop</option><option>Block Printing Workshop</option>
+        <option>Embroidery & Needlecraft Workshop</option><option>Bamboo & Cane Craft Workshop</option>
+        <option>Stone Craft Workshop</option>
+      </select>
+
+      <label for="bookingName">Your name</label>
+      <input id="bookingName" autocomplete="name" placeholder="Enter your full name">
+
+      <label for="bookingEmail">Email address</label>
+      <input id="bookingEmail" type="email" autocomplete="email" placeholder="you@example.com">
+
+      <label for="bookingDate">Preferred date</label>
+      <input id="bookingDate" type="date">
+
+      <label for="bookingGuests">Guests</label>
+      <input id="bookingGuests" type="number" min="1" value="2">
+
+      <button class="btn" onclick="submitBooking()">
+        Request booking ↗
+      </button>
+
+      <div id="bookingResult"></div>
+
+      <p class="notice">No payment is taken in this prototype. The owner must confirm availability and the booking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFT SHOP + CART -->
+<section id="shop" class="page section">
+  <div class="container">
+    <div class="eyebrow">MADE BY HAND · ROOTED IN HERITAGE</div>
+    <h1 class="section-title">The Craft <span class="gradient">Shop.</span></h1>
+    <p class="section-desc">Explore handmade pieces across India's craft traditions. These are the items you can buy. Want to learn the process instead? Choose a craft experience and book a workshop.</p>
+    <div class="shop-toolbar">
+      <label class="shop-filter-label" for="craftFilter">Browse by craft</label>
+      <select id="craftFilter" onchange="renderShop()">
+        <option value="All">All craft categories</option>
+        <option>Pottery</option><option>Handloom Weaving</option><option>Metal Craft</option>
+        <option>Folk Painting</option><option>Woodcarving</option><option>Block Printing</option>
+        <option>Embroidery & Needlecraft</option><option>Bamboo & Cane Craft</option><option>Stone Craft</option>
+      </select>
+      <input id="craftSearch" type="search" placeholder="Search handmade crafts…" oninput="renderShop()" aria-label="Search crafts">
+    </div>
+    <p id="shopCount" class="shop-count" aria-live="polite"></p>
+    <div id="shopProducts" class="grid"></div>
+    <div class="form-card" style="max-width:100%;margin-top:35px">
+      <h2 class="section-title" style="font-size:28px">🛒 Your Craft Cart</h2>
+      <div id="cartContents"></div>
+      <div id="cartCheckout" class="hidden" style="margin-top:20px">
+        <label for="orderName">Name</label><input id="orderName" autocomplete="name" placeholder="Your name">
+        <label for="orderEmail">Email</label><input id="orderEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <label for="orderCity">City</label><input id="orderCity" placeholder="Delivery city">
+        <label for="orderAddress">Delivery address</label><textarea id="orderAddress" rows="2" placeholder="Delivery address"></textarea>
+        <button class="btn" onclick="submitOrder()">Send craft order request ↗</button>
+      </div>
+      <div id="orderResult"></div>
+      <p class="notice">Prices shown are illustrative sample prices in INR, not confirmed seller quotes. This prototype sends an order request only; no payment is collected. The artisan/owner must confirm price, stock, shipping, and delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="admin" class="page section">
+  <div class="container">
+    <div class="eyebrow">PRIVATE OWNER AREA</div>
+    <h1 class="section-title">Admin <span class="gradient">Dashboard.</span></h1>
+    <p class="section-desc">Live booking requests and shop orders from the ROOTSORA Supabase database appear below.</p>
+    <div class="actions" style="margin-bottom:20px"><button class="btn secondary" onclick="renderAdminDashboard()">Refresh requests ↻</button></div>
+    <h2 class="section-title" style="font-size:28px">Craft Experience Bookings</h2>
+    <div id="adminBookings"></div>
+    <h2 class="section-title" style="font-size:28px;margin-top:35px">Handmade Craft Orders</h2>
+    <div id="adminOrders"></div>
+    <p class="notice">Admin access and request visibility are enforced by Supabase Authentication and Row Level Security. Payment processing is not enabled.</p>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="page section">
+  <div class="container">
+    <div class="eyebrow">MEASURING CULTURAL VALUE</div>
+    <h1 class="section-title">Heritage <span class="gradient">Impact.</span></h1>
+
+    <p class="section-desc">
+      Our vision is to make the social and economic value of cultural experiences visible
+      for travellers, providers, and communities.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Local Income</h3>
+        <p>Track earnings generated for verified local providers.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏺</div>
+        <h3>Crafts Supported</h3>
+        <p>Measure participation in traditional craft and artisan experiences.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌍</div>
+        <h3>Community Reach</h3>
+        <p>Understand how cultural experiences benefit local communities.</p>
+      </div>
+    </div>
+
+    <p class="notice">
+      No impact totals are displayed because this prototype has no verified transaction or provider data.
+    </p>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="page section">
+  <div class="container">
+    <div class="eyebrow">PEOPLE KEEPING CULTURE ALIVE</div>
+    <h1 class="section-title">The ROOTSORA <span class="gradient">Community.</span></h1>
+
+    <p class="section-desc">
+      A future where travellers, schools, families, companies, and local communities
+      support living heritage together.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🏫</div>
+        <h3>Schools & Colleges</h3>
+        <p>Organise educational heritage visits and craft-learning experiences.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">👨‍👩‍👧</div>
+        <h3>Families</h3>
+        <p>Find meaningful activities that children and adults can enjoy together.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏢</div>
+        <h3>Companies</h3>
+        <p>Plan culturally rooted team outings, workshops, and offsites.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏘️</div>
+        <h3>Local Communities</h3>
+        <p>Help local traditions reach wider audiences through fair, direct participation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>🪔 ROOTSORA.</strong>
+  <span>Discover India’s living heritage.</span>
+  <span>© 2026 ROOTSORA</span>
+</footer>
+
+<!-- LOGIN / SIGN-UP POPUP -->
+<dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+  <div class="auth-box">
+    <button
+      class="auth-close"
+      type="button"
+      onclick="closeAuth()"
+      aria-label="Close login popup"
+      autofocus
+    >✕</button>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" type="button" onclick="switchAuthTab('login')">
+        Log in
+      </button>
+
+      <button class="auth-tab" id="signupTab" type="button" onclick="switchAuthTab('signup')">
+        Sign up
+      </button>
+    </div>
+
+    <h2 class="auth-title" id="authTitle">Welcome back</h2>
+    <p class="auth-sub" id="authSubtitle">
+      Log in to book experiences, manage bookings, and connect with local providers.
+    </p>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+      <label for="loginEmail">Email address</label>
+      <input
+        id="loginEmail"
+        type="email"
+        autocomplete="email"
+        required
+        placeholder="you@example.com"
+      >
+
+      <label for="loginPassword">Password</label>
+      <input
+        id="loginPassword"
+        type="password"
+        autocomplete="current-password"
+        minlength="8"
+        required
+        placeholder="Enter your password"
+      >
+
+      <button class="btn" type="submit" style="width:100%; margin-top:8px;">
+        Log in
+      </button>
+    </form>
+
+    <!-- SIGN-UP FORM -->
+    <form id="signupForm" class="hidden">
+      <label for="signupName">Full name</label>
+      <input
+        id="signupName"
+        type="text"
+        autocomplete="name"
+        required
+        placeholder="Enter your full name"
+      >
+
+      <label for="signupEmail">Email address</label>
+      <input
+        id="signupEmail"
+        type="email"
+        autocomplete="email"
+        required
+        placeholder="you@example.com"
+      >
+
+      <label for="signupPassword">Create password</label>
+      <input
+        id="signupPassword"
+        type="password"
+        autocomplete="new-password"
+        minlength="8"
+        required
+        placeholder="At least 8 characters"
+      >
+
+      <label for="signupRole">I am joining as</label>
+      <select id="signupRole">
+        <option value="traveller">Traveller / guest</option>
+        <option value="provider">Local provider</option>
+      </select>
+
+      <button class="btn" type="submit" style="width:100%; margin-top:8px;">
+        Create account
+      </button>
+    </form>
+
+    <p class="auth-note" style="margin:12px 0">Admin access is assigned securely through your Supabase profile. Creating a normal account never grants admin access.</p>
+
+    <div class="auth-message" id="authMessage" role="alert"></div>
+
+    <p class="auth-note">
+      Accounts, bookings, and order requests are securely connected to ROOTSORA Supabase. Cart contents remain in this browser until you submit an order.
+    </p>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ROOTSORA Supabase client. This is the public publishable/anon key, safe for browser use
+// when Row Level Security is enabled. NEVER place a service_role/secret key in this file.
+const SUPABASE_URL = "https://mmkrsmgljrbqaclzppov.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_37ntyUJ3H8nGDbAjU0ebSg_incKxRRw";
+
+if (!window.supabase?.createClient) {
+  alert("ROOTSORA could not load Supabase. Check your internet connection and reload the page.");
+}
+const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+
+const CART_KEY = "rootsora_cart_v3";
+const readCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; } };
+const writeCart = value => localStorage.setItem(CART_KEY, JSON.stringify(value));
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const authDialog = document.getElementById("authDialog");
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+const authMessage = document.getElementById("authMessage");
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const authTitle = document.getElementById("authTitle");
+const authSubtitle = document.getElementById("authSubtitle");
+let lastFocusedElement = null;
+let activeUser = null;
+let activeProfile = null;
+
+function showAuthMessage(type, message) {
+  authMessage.className = "auth-message" + (type ? " " + type : "");
+  authMessage.textContent = message;
+}
+function openAuth(mode) {
+  lastFocusedElement = document.activeElement;
+  switchAuthTab(mode);
+  if (!authDialog.open) authDialog.showModal();
+}
+function closeAuth() {
+  if (authDialog.open) authDialog.close();
+  if (lastFocusedElement?.focus) lastFocusedElement.focus();
+}
+function switchAuthTab(mode) {
+  const isLogin = mode === "login";
+  loginForm.classList.toggle("hidden", !isLogin);
+  signupForm.classList.toggle("hidden", isLogin);
+  loginTab.classList.toggle("active", isLogin);
+  signupTab.classList.toggle("active", !isLogin);
+  authTitle.textContent = isLogin ? "Welcome back" : "Join ROOTSORA";
+  authSubtitle.textContent = isLogin ? "Log in to book experiences and place shop orders." : "Create a customer or local-provider account.";
+  showAuthMessage("", "");
+}
+function showPage(pageId, button) {
+  if (pageId === "admin" && activeProfile?.role !== "admin") {
+    alert("This page is reserved for the ROOTSORA owner.");
+    return;
+  }
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  const selected = document.getElementById(pageId);
+  if (selected) selected.classList.add("active");
+  document.querySelectorAll("nav button").forEach(btn => { btn.classList.remove("active"); btn.removeAttribute("aria-current"); });
+  const navButton = button || [...document.querySelectorAll("nav button")].find(btn => btn.getAttribute("onclick")?.includes(pageId));
+  if (navButton) { navButton.classList.add("active"); navButton.setAttribute("aria-current", "page"); }
+  if (pageId === "shop") { renderShop(); renderCart(); }
+  if (pageId === "admin") renderAdminDashboard();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function loadProfile(user) {
+  if (!user) { activeProfile = null; return null; }
+  const { data, error } = await db.from("profiles")
+    .select("id, full_name, role, created_at")
+    .eq("id", user.id).maybeSingle();
+  if (error) throw error;
+  activeProfile = data;
+  return data;
+}
+async function refreshAuthUI() {
+  const { data: { user }, error } = await db.auth.getUser();
+  if (error) console.error("ROOTSORA auth check:", error.message);
+  activeUser = user || null;
+  try {
+    activeProfile = activeUser ? await loadProfile(activeUser) : null;
+  } catch (error) {
+    activeProfile = null;
+    console.error("ROOTSORA profile load:", error.message);
+  }
+  updateAuthUI();
+  if (activeUser && activeProfile) {
+    const name = activeProfile.full_name || activeUser.email || "";
+    document.getElementById("bookingName").value = name;
+    document.getElementById("bookingEmail").value = activeUser.email || "";
+    document.getElementById("orderName").value = name;
+    document.getElementById("orderEmail").value = activeUser.email || "";
+  }
+  return activeUser;
+}
+function updateAuthUI() {
+  const actions = document.getElementById("authActions");
+  const adminNav = document.getElementById("adminNavButton");
+  if (adminNav) adminNav.remove();
+  if (!activeUser) {
+    actions.innerHTML = `<button class="join ghost" onclick="openAuth('signup')">Sign up</button><button class="join" onclick="openAuth('login')">Log in</button>`;
+    return;
+  }
+  const role = activeProfile?.role || "customer";
+  const roleLabel = role === "admin" ? "Owner / Admin" : role === "provider" ? "Provider" : "Customer";
+  const displayName = activeProfile?.full_name || activeUser.email || "ROOTSORA member";
+  actions.innerHTML = `<span style="font-weight:800;color:var(--maroon)">${escapeHTML(displayName)} · ${roleLabel}</span><button class="join ghost" onclick="logoutUser()">Log out</button>`;
+  if (role === "admin") {
+    const nav = document.createElement("button");
+    nav.id = "adminNavButton"; nav.textContent = "Admin Dashboard";
+    nav.onclick = () => showPage("admin", nav);
+    document.querySelector("nav").appendChild(nav);
+  }
+}
+
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!db) return showAuthMessage("error", "Supabase did not load. Refresh the page and try again.");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const submit = loginForm.querySelector('button[type="submit"]');
+  submit.disabled = true; submit.textContent = "Logging in…";
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  submit.disabled = false; submit.textContent = "Log in";
+  if (error) return showAuthMessage("error", error.message);
+  await refreshAuthUI();
+  showAuthMessage("success", "You are logged in to ROOTSORA.");
+  setTimeout(closeAuth, 650);
+});
+
+signupForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!db) return showAuthMessage("error", "Supabase did not load. Refresh the page and try again.");
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const selectedRole = document.getElementById("signupRole").value;
+  const requestedRole = selectedRole === "provider" ? "provider" : "customer";
+  const submit = signupForm.querySelector('button[type="submit"]');
+  submit.disabled = true; submit.textContent = "Creating account…";
+  const { data, error } = await db.auth.signUp({
+    email, password,
+    options: { data: { full_name: name, requested_role: requestedRole } }
+  });
+  submit.disabled = false; submit.textContent = "Create account";
+  if (error) return showAuthMessage("error", error.message);
+  if (data.session) {
+    await refreshAuthUI();
+    showAuthMessage("success", "Your ROOTSORA account has been created.");
+    setTimeout(closeAuth, 800);
+  } else {
+    showAuthMessage("success", "Account created! Check your email for the confirmation link, then log in.");
+  }
+});
+
+async function logoutUser() {
+  const { error } = await db.auth.signOut();
+  if (error) { alert("Could not log out: " + error.message); return; }
+  activeUser = null; activeProfile = null; updateAuthUI(); showPage("home");
+}
+authDialog.addEventListener("cancel", event => { event.preventDefault(); closeAuth(); });
+
+const foodItems = ["Millet Bisi Bele Bath", "Ragi Mudde with Native Greens (Soppu)", "Hand-Pounded Millet Khichdi", "Palm Jaggery (Karupatti)", "Wild Forest Honey", "Ragi Halwa with Coconut Sugar", "Millet Payasam with Coconut Sugar", "Chhena Podo", "Kulhad Filter Coffee", "Kulhad Masala Chai"];
+function bookFood(item) { document.getElementById("bookingExperience").value = item; showPage("booking"); }
+
+async function submitBooking() {
+  const result = document.getElementById("bookingResult");
+  if (!activeUser) { result.innerHTML = `<div class="result">Please <button class="btn" onclick="openAuth('login')">log in</button> or <button class="btn secondary" onclick="openAuth('signup')">create an account</button> before booking.</div>`; return; }
+  const experience = document.getElementById("bookingExperience").value;
+  const name = document.getElementById("bookingName").value.trim() || activeProfile?.full_name || "";
+  const email = document.getElementById("bookingEmail").value.trim() || activeUser.email || "";
+  const date = document.getElementById("bookingDate").value;
+  const guests = Number(document.getElementById("bookingGuests").value) || 0;
+  if (!name || !email || !date || guests < 1) { result.innerHTML = '<div class="result">Please complete every field before requesting a booking.</div>'; return; }
+  const { error } = await db.from("bookings").insert({
+    user_id: activeUser.id, experience, customer_name: name,
+    customer_email: email, booking_date: date, guests, status: "New"
+  });
+  if (error) { result.innerHTML = `<div class="result">Could not submit your booking: ${escapeHTML(error.message)}</div>`; return; }
+  result.innerHTML = `<div class="result"><strong>Booking request received!</strong><small>${escapeHTML(experience)} · ${guests} guest(s) · ${escapeHTML(date)}. Your request has been saved to ROOTSORA.</small></div>`;
+}
+
+
+const craftCategories = [
+  {
+    "name": "Pottery",
+    "icon": "🏺",
+    "description": "Shape, fire, and finish clay into useful and decorative pieces.",
+    "experience": "Pottery Workshop",
+    "experienceDetail": "Try the potter's wheel, hand-build a small clay object, and learn basic finishing techniques.",
+    "products": [
+      {
+        "id": "clay-diya",
+        "category": "Pottery",
+        "name": "Clay Diyas",
+        "detail": "Hand-shaped earthen diyas for festivals and everyday decor",
+        "price": 120,
+        "priceLabel": "₹120",
+        "options": [
+          "Set of 4",
+          "Set of 8"
+        ],
+        "icon": "🏺"
+      },
+      {
+        "id": "flower-vase",
+        "category": "Pottery",
+        "name": "Terracotta Flower Vase",
+        "detail": "A rustic vase shaped and finished by hand",
+        "price": 450,
+        "priceLabel": "₹450",
+        "options": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "icon": "🏺"
+      },
+      {
+        "id": "mud-pot",
+        "category": "Pottery",
+        "name": "Traditional Mud Pot",
+        "detail": "A breathable clay pot for water or home use",
+        "price": 350,
+        "priceLabel": "₹350",
+        "options": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "icon": "🏺"
+      },
+      {
+        "id": "kulhad-set",
+        "category": "Pottery",
+        "name": "Kulhad Cup Set",
+        "detail": "Reusable clay cups with a natural earthy finish",
+        "price": 280,
+        "priceLabel": "₹280",
+        "options": [
+          "Set of 4",
+          "Set of 6"
+        ],
+        "icon": "🏺"
+      },
+      {
+        "id": "terracotta-planter",
+        "category": "Pottery",
+        "name": "Terracotta Planter",
+        "detail": "A handcrafted planter for balconies and indoor plants",
+        "price": 320,
+        "priceLabel": "₹320",
+        "options": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "icon": "🏺"
+      },
+      {
+        "id": "clay-wall-plate",
+        "category": "Pottery",
+        "name": "Decorative Clay Wall Plate",
+        "detail": "A hand-painted statement plate for your wall",
+        "price": 650,
+        "priceLabel": "₹650",
+        "options": [
+          "8 inch",
+          "10 inch"
+        ],
+        "icon": "🏺"
+      }
+    ]
+  },
+  {
+    "name": "Handloom Weaving",
+    "icon": "🧵",
+    "description": "Discover handwoven textiles made on traditional looms.",
+    "experience": "Handloom Weaving Experience",
+    "experienceDetail": "Meet a weaver, explore yarn and loom basics, and try weaving a small sample.",
+    "products": [
+      {
+        "id": "cotton-dupatta",
+        "category": "Handloom Weaving",
+        "name": "Handwoven Cotton Dupatta",
+        "detail": "A light, breathable dupatta woven by hand",
+        "price": 850,
+        "priceLabel": "₹850",
+        "options": [
+          "Single",
+          "Gift wrapped"
+        ],
+        "icon": "🧵"
+      },
+      {
+        "id": "woven-stole",
+        "category": "Handloom Weaving",
+        "name": "Handloom Stole",
+        "detail": "A soft stole featuring traditional woven patterns",
+        "price": 1200,
+        "priceLabel": "₹1,200",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🧵"
+      },
+      {
+        "id": "table-runner",
+        "category": "Handloom Weaving",
+        "name": "Handwoven Table Runner",
+        "detail": "A textured runner for a dining or console table",
+        "price": 750,
+        "priceLabel": "₹750",
+        "options": [
+          "4 ft",
+          "6 ft"
+        ],
+        "icon": "🧵"
+      },
+      {
+        "id": "cushion-cover",
+        "category": "Handloom Weaving",
+        "name": "Handloom Cushion Cover",
+        "detail": "A woven cushion cover with artisan detailing",
+        "price": 450,
+        "priceLabel": "₹450",
+        "options": [
+          "16 × 16 inch",
+          "18 × 18 inch"
+        ],
+        "icon": "🧵"
+      },
+      {
+        "id": "handloom-tote",
+        "category": "Handloom Weaving",
+        "name": "Woven Cotton Tote Bag",
+        "detail": "A sturdy everyday tote made from handloom fabric",
+        "price": 550,
+        "priceLabel": "₹550",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🧵"
+      },
+      {
+        "id": "handloom-saree",
+        "category": "Handloom Weaving",
+        "name": "Handloom Cotton Saree",
+        "detail": "A traditional handwoven cotton saree",
+        "price": 2800,
+        "priceLabel": "₹2,800",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🧵"
+      }
+    ]
+  },
+  {
+    "name": "Metal Craft",
+    "icon": "⚒️",
+    "description": "Explore traditional brass, copper, bell-metal, and dokra-inspired work.",
+    "experience": "Metal Craft Workshop",
+    "experienceDetail": "Learn about metal shaping, surface patterns, and safe finishing with an artisan demonstration.",
+    "products": [
+      {
+        "id": "brass-diya",
+        "category": "Metal Craft",
+        "name": "Brass Diya",
+        "detail": "A polished brass lamp for a pooja space or home",
+        "price": 550,
+        "priceLabel": "₹550",
+        "options": [
+          "Single",
+          "Pair"
+        ],
+        "icon": "⚒️"
+      },
+      {
+        "id": "copper-bottle",
+        "category": "Metal Craft",
+        "name": "Handcrafted Copper Bottle",
+        "detail": "A traditional-style copper bottle with artisan finish",
+        "price": 950,
+        "priceLabel": "₹950",
+        "options": [
+          "750 ml"
+        ],
+        "icon": "⚒️"
+      },
+      {
+        "id": "brass-bell",
+        "category": "Metal Craft",
+        "name": "Decorative Brass Bell",
+        "detail": "A small bell with a clear traditional tone",
+        "price": 420,
+        "priceLabel": "₹420",
+        "options": [
+          "Small",
+          "Large"
+        ],
+        "icon": "⚒️"
+      },
+      {
+        "id": "brass-urli",
+        "category": "Metal Craft",
+        "name": "Brass Urli Bowl",
+        "detail": "A decorative bowl for flowers and floating candles",
+        "price": 1450,
+        "priceLabel": "₹1,450",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "⚒️"
+      },
+      {
+        "id": "dokra-figurine",
+        "category": "Metal Craft",
+        "name": "Dokra-Style Figurine",
+        "detail": "A decorative lost-wax-inspired metal art piece",
+        "price": 1800,
+        "priceLabel": "₹1,800",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "⚒️"
+      },
+      {
+        "id": "metal-wall-art",
+        "category": "Metal Craft",
+        "name": "Metal Wall Art",
+        "detail": "A handcrafted metal wall accent",
+        "price": 1250,
+        "priceLabel": "₹1,250",
+        "options": [
+          "Small",
+          "Large"
+        ],
+        "icon": "⚒️"
+      }
+    ]
+  },
+  {
+    "name": "Folk Painting",
+    "icon": "🎨",
+    "description": "Bring regional stories and visual traditions into your home.",
+    "experience": "Folk Painting Workshop",
+    "experienceDetail": "Explore motifs and storytelling, then create your own small folk-art composition.",
+    "products": [
+      {
+        "id": "madhubani-art",
+        "category": "Folk Painting",
+        "name": "Madhubani Art Panel",
+        "detail": "A colourful folk-art panel inspired by Mithila traditions",
+        "price": 1100,
+        "priceLabel": "₹1,100",
+        "options": [
+          "A4",
+          "A3"
+        ],
+        "icon": "🎨"
+      },
+      {
+        "id": "warli-art",
+        "category": "Folk Painting",
+        "name": "Warli Painting",
+        "detail": "A geometric folk-art composition on a natural-toned surface",
+        "price": 850,
+        "priceLabel": "₹850",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🎨"
+      },
+      {
+        "id": "pattachitra",
+        "category": "Folk Painting",
+        "name": "Pattachitra Artwork",
+        "detail": "A detailed traditional-style painting with fine linework",
+        "price": 1600,
+        "priceLabel": "₹1,600",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🎨"
+      },
+      {
+        "id": "gond-art",
+        "category": "Folk Painting",
+        "name": "Gond Art Print",
+        "detail": "A vibrant artwork inspired by Gond visual storytelling",
+        "price": 900,
+        "priceLabel": "₹900",
+        "options": [
+          "A4",
+          "A3"
+        ],
+        "icon": "🎨"
+      },
+      {
+        "id": "phad-art",
+        "category": "Folk Painting",
+        "name": "Phad Painting Panel",
+        "detail": "A narrative folk-art panel inspired by Rajasthan",
+        "price": 1450,
+        "priceLabel": "₹1,450",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🎨"
+      },
+      {
+        "id": "folk-bookmark",
+        "category": "Folk Painting",
+        "name": "Folk Art Bookmark Set",
+        "detail": "Hand-painted bookmarks with regional motifs",
+        "price": 250,
+        "priceLabel": "₹250",
+        "options": [
+          "Set of 3",
+          "Set of 5"
+        ],
+        "icon": "🎨"
+      }
+    ]
+  },
+  {
+    "name": "Woodcarving",
+    "icon": "🪵",
+    "description": "Discover carved wood objects made with patience and precision.",
+    "experience": "Woodcarving Workshop",
+    "experienceDetail": "See carving tools and patterns, then practise a simple design on a prepared wood piece under supervision.",
+    "products": [
+      {
+        "id": "wood-nameplate",
+        "category": "Woodcarving",
+        "name": "Carved Wooden Nameplate",
+        "detail": "A personalised-style entrance nameplate, made to order",
+        "price": 1250,
+        "priceLabel": "₹1,250",
+        "options": [
+          "Small",
+          "Large"
+        ],
+        "icon": "🪵"
+      },
+      {
+        "id": "wood-toy",
+        "category": "Woodcarving",
+        "name": "Handcrafted Wooden Toy",
+        "detail": "A traditional wooden toy with a smooth finish",
+        "price": 380,
+        "priceLabel": "₹380",
+        "options": [
+          "Animal",
+          "Vehicle"
+        ],
+        "icon": "🪵"
+      },
+      {
+        "id": "wood-spice-box",
+        "category": "Woodcarving",
+        "name": "Carved Wooden Spice Box",
+        "detail": "A compact box with multiple compartments",
+        "price": 950,
+        "priceLabel": "₹950",
+        "options": [
+          "6 compartments",
+          "9 compartments"
+        ],
+        "icon": "🪵"
+      },
+      {
+        "id": "wood-wall-panel",
+        "category": "Woodcarving",
+        "name": "Carved Wall Panel",
+        "detail": "A decorative panel featuring carved motifs",
+        "price": 2200,
+        "priceLabel": "₹2,200",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🪵"
+      },
+      {
+        "id": "wood-candle-holder",
+        "category": "Woodcarving",
+        "name": "Wooden Candle Holder",
+        "detail": "A turned wooden holder for home decor",
+        "price": 420,
+        "priceLabel": "₹420",
+        "options": [
+          "Single",
+          "Pair"
+        ],
+        "icon": "🪵"
+      },
+      {
+        "id": "pooja-chowki",
+        "category": "Woodcarving",
+        "name": "Wooden Pooja Chowki",
+        "detail": "A small carved platform for a home prayer space",
+        "price": 1350,
+        "priceLabel": "₹1,350",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🪵"
+      }
+    ]
+  },
+  {
+    "name": "Block Printing",
+    "icon": "🖐️",
+    "description": "Print repeating patterns using carved wooden blocks and colour.",
+    "experience": "Block Printing Workshop",
+    "experienceDetail": "Choose a motif, learn how blocks are aligned, and print your own fabric keepsake.",
+    "products": [
+      {
+        "id": "block-scarf",
+        "category": "Block Printing",
+        "name": "Block-Printed Scarf",
+        "detail": "A soft scarf decorated with hand-block-printed motifs",
+        "price": 700,
+        "priceLabel": "₹700",
+        "options": [
+          "Cotton",
+          "Mulmul"
+        ],
+        "icon": "🖐️"
+      },
+      {
+        "id": "block-bedsheet",
+        "category": "Block Printing",
+        "name": "Block-Printed Bedsheet",
+        "detail": "A printed bedsheet with coordinated pillow covers",
+        "price": 1850,
+        "priceLabel": "₹1,850",
+        "options": [
+          "Single",
+          "Double"
+        ],
+        "icon": "🖐️"
+      },
+      {
+        "id": "block-tote",
+        "category": "Block Printing",
+        "name": "Block-Printed Tote",
+        "detail": "A reusable tote featuring traditional block patterns",
+        "price": 450,
+        "priceLabel": "₹450",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🖐️"
+      },
+      {
+        "id": "block-tablecloth",
+        "category": "Block Printing",
+        "name": "Block-Printed Tablecloth",
+        "detail": "A table covering with hand-printed motifs",
+        "price": 950,
+        "priceLabel": "₹950",
+        "options": [
+          "4 seater",
+          "6 seater"
+        ],
+        "icon": "🖐️"
+      },
+      {
+        "id": "block-cushion",
+        "category": "Block Printing",
+        "name": "Block-Printed Cushion Cover",
+        "detail": "A colourful cushion cover printed by hand",
+        "price": 350,
+        "priceLabel": "₹350",
+        "options": [
+          "16 × 16 inch",
+          "18 × 18 inch"
+        ],
+        "icon": "🖐️"
+      },
+      {
+        "id": "block-fabric",
+        "category": "Block Printing",
+        "name": "Printed Fabric by the Metre",
+        "detail": "Hand-block-printed fabric for your own projects",
+        "price": 280,
+        "priceLabel": "₹280",
+        "options": [
+          "1 metre",
+          "2 metres"
+        ],
+        "icon": "🖐️"
+      }
+    ]
+  },
+  {
+    "name": "Embroidery & Needlecraft",
+    "icon": "🪡",
+    "description": "Celebrate detailed needlework, stitches, and textile embellishment.",
+    "experience": "Embroidery & Needlecraft Workshop",
+    "experienceDetail": "Learn a few basic stitches and make a small embroidered keepsake.",
+    "products": [
+      {
+        "id": "kantha-stole",
+        "category": "Embroidery & Needlecraft",
+        "name": "Kantha-Stitch Stole",
+        "detail": "A lightweight stole with running-stitch detailing",
+        "price": 1350,
+        "priceLabel": "₹1,350",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🪡"
+      },
+      {
+        "id": "embroidered-pouch",
+        "category": "Embroidery & Needlecraft",
+        "name": "Embroidered Pouch",
+        "detail": "A small pouch with hand-stitched motifs",
+        "price": 380,
+        "priceLabel": "₹380",
+        "options": [
+          "Small",
+          "Large"
+        ],
+        "icon": "🪡"
+      },
+      {
+        "id": "embroidered-cushion",
+        "category": "Embroidery & Needlecraft",
+        "name": "Embroidered Cushion Cover",
+        "detail": "A decorative cover featuring traditional needlework",
+        "price": 850,
+        "priceLabel": "₹850",
+        "options": [
+          "16 × 16 inch",
+          "18 × 18 inch"
+        ],
+        "icon": "🪡"
+      },
+      {
+        "id": "embroidered-toran",
+        "category": "Embroidery & Needlecraft",
+        "name": "Hand-Embroidered Toran",
+        "detail": "A decorative doorway hanging with stitched motifs",
+        "price": 650,
+        "priceLabel": "₹650",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🪡"
+      },
+      {
+        "id": "chikankari-scarf",
+        "category": "Embroidery & Needlecraft",
+        "name": "Chikankari-Style Scarf",
+        "detail": "A delicate scarf with fine whitework-inspired embroidery",
+        "price": 1100,
+        "priceLabel": "₹1,100",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🪡"
+      },
+      {
+        "id": "needlework-hoop",
+        "category": "Embroidery & Needlecraft",
+        "name": "Embroidered Hoop Art",
+        "detail": "A framed hoop featuring a small hand-stitched design",
+        "price": 550,
+        "priceLabel": "₹550",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🪡"
+      }
+    ]
+  },
+  {
+    "name": "Bamboo & Cane Craft",
+    "icon": "🎋",
+    "description": "Meet the makers turning natural bamboo and cane into useful forms.",
+    "experience": "Bamboo & Cane Craft Workshop",
+    "experienceDetail": "Explore splitting, weaving, and shaping techniques using prepared materials.",
+    "products": [
+      {
+        "id": "bamboo-basket",
+        "category": "Bamboo & Cane Craft",
+        "name": "Woven Bamboo Basket",
+        "detail": "A multipurpose basket woven from bamboo strips",
+        "price": 450,
+        "priceLabel": "₹450",
+        "options": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "icon": "🎋"
+      },
+      {
+        "id": "cane-lampshade",
+        "category": "Bamboo & Cane Craft",
+        "name": "Cane Lampshade",
+        "detail": "A woven shade that creates warm patterned light",
+        "price": 1250,
+        "priceLabel": "₹1,250",
+        "options": [
+          "Small",
+          "Large"
+        ],
+        "icon": "🎋"
+      },
+      {
+        "id": "bamboo-tray",
+        "category": "Bamboo & Cane Craft",
+        "name": "Bamboo Serving Tray",
+        "detail": "A lightweight tray with a natural finish",
+        "price": 550,
+        "priceLabel": "₹550",
+        "options": [
+          "Small",
+          "Large"
+        ],
+        "icon": "🎋"
+      },
+      {
+        "id": "bamboo-planter",
+        "category": "Bamboo & Cane Craft",
+        "name": "Bamboo Planter Cover",
+        "detail": "A woven cover for an indoor plant pot",
+        "price": 420,
+        "priceLabel": "₹420",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🎋"
+      },
+      {
+        "id": "cane-stool",
+        "category": "Bamboo & Cane Craft",
+        "name": "Cane Stool",
+        "detail": "A compact woven stool for home use",
+        "price": 1650,
+        "priceLabel": "₹1,650",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🎋"
+      },
+      {
+        "id": "bamboo-organiser",
+        "category": "Bamboo & Cane Craft",
+        "name": "Bamboo Desk Organiser",
+        "detail": "A handmade organiser for stationery and small items",
+        "price": 380,
+        "priceLabel": "₹380",
+        "options": [
+          "Standard"
+        ],
+        "icon": "🎋"
+      }
+    ]
+  },
+  {
+    "name": "Stone Craft",
+    "icon": "🪨",
+    "description": "Explore carving, shaping, and finishing techniques in stone.",
+    "experience": "Stone Craft Workshop",
+    "experienceDetail": "Watch an artisan demonstrate safe stone-carving methods and try a simple design on a prepared practice surface.",
+    "products": [
+      {
+        "id": "soapstone-bowl",
+        "category": "Stone Craft",
+        "name": "Soapstone Bowl",
+        "detail": "A smooth carved bowl for display or serving dry items",
+        "price": 850,
+        "priceLabel": "₹850",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🪨"
+      },
+      {
+        "id": "marble-coaster",
+        "category": "Stone Craft",
+        "name": "Marble Coaster Set",
+        "detail": "A set of stone coasters with natural variation",
+        "price": 450,
+        "priceLabel": "₹450",
+        "options": [
+          "Set of 4",
+          "Set of 6"
+        ],
+        "icon": "🪨"
+      },
+      {
+        "id": "stone-sculpture",
+        "category": "Stone Craft",
+        "name": "Mini Stone Sculpture",
+        "detail": "A small decorative sculpture carved by hand",
+        "price": 1650,
+        "priceLabel": "₹1,650",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🪨"
+      },
+      {
+        "id": "stone-lamp",
+        "category": "Stone Craft",
+        "name": "Carved Stone Tealight Holder",
+        "detail": "A decorative holder with carved details",
+        "price": 750,
+        "priceLabel": "₹750",
+        "options": [
+          "Single",
+          "Pair"
+        ],
+        "icon": "🪨"
+      },
+      {
+        "id": "stone-mortar",
+        "category": "Stone Craft",
+        "name": "Stone Mortar & Pestle",
+        "detail": "A sturdy traditional-style grinding set",
+        "price": 1100,
+        "priceLabel": "₹1,100",
+        "options": [
+          "Small",
+          "Large"
+        ],
+        "icon": "🪨"
+      },
+      {
+        "id": "marble-inlay",
+        "category": "Stone Craft",
+        "name": "Marble Inlay Decorative Tile",
+        "detail": "A decorative tile featuring inlay-inspired detailing",
+        "price": 1250,
+        "priceLabel": "₹1,250",
+        "options": [
+          "Small",
+          "Medium"
+        ],
+        "icon": "🪨"
+      }
+    ]
+  }
+];
+const shopProducts = craftCategories.flatMap(category => category.products);
+
+function renderCraftExperiences() {
+  const host = document.getElementById("craftExperienceCards");
+  if (!host) return;
+  host.innerHTML = craftCategories.map(category => `
+    <article class="card">
+      <div class="icon">${category.icon}</div><h3>${escapeHTML(category.name)}</h3>
+      <p>${escapeHTML(category.description)}</p>
+      <span class="craft-tag">HANDS-ON WORKSHOP</span>
+      <p>${escapeHTML(category.experienceDetail)}</p>
+      <button class="btn" onclick="bookCraftExperience('${escapeHTML(category.experience)}')">Explore & book ↗</button>
+    </article>`).join("");
+}
+function bookCraftExperience(experience) {
+  const select = document.getElementById("bookingExperience");
+  if (select) select.value = experience;
+  showPage("booking");
+}
+function renderShop() {
+  const host = document.getElementById("shopProducts");
+  if (!host) return;
+  const filter = document.getElementById("craftFilter")?.value || "All";
+  const search = (document.getElementById("craftSearch")?.value || "").trim().toLowerCase();
+  const visible = shopProducts.filter(product =>
+    (filter === "All" || product.category === filter) &&
+    (!search || `${product.name} ${product.detail} ${product.category}`.toLowerCase().includes(search))
+  );
+  const count = document.getElementById("shopCount");
+  if (count) count.textContent = `${visible.length} handmade items · sample prices in INR`;
+  host.innerHTML = visible.length ? visible.map(product => `
+    <article class="card product-card">
+      <div class="icon">${product.icon}</div><span class="craft-tag">${escapeHTML(product.category)}</span>
+      <h3>${escapeHTML(product.name)}</h3><p>${escapeHTML(product.detail)}</p>
+      <div class="product-price">${product.priceLabel}</div>
+      <div class="product-meta">Illustrative price · artisan confirmation required</div>
+      <label for="option-${product.id}">Choose option</label>
+      <select id="option-${product.id}">${product.options.map(option => `<option>${escapeHTML(option)}</option>`).join("")}</select>
+      <button class="btn" onclick="addToCart('${product.id}')">Add to craft cart +</button>
+    </article>`).join("") : '<div class="result">No craft items match your search. Try another word or category.</div>';
+  renderCart();
+}
+function getCart() { return readCart(); }
+function addToCart(productId) {
+  const product = shopProducts.find(item => item.id === productId);
+  if (!product) return;
+  const option = document.getElementById("option-" + productId)?.value || product.options[0];
+  const cart = getCart(), key = productId + "|" + option;
+  const existing = cart.find(item => item.key === key);
+  if (existing) existing.quantity += 1;
+  else cart.push({key, productId, name:product.name, category:product.category, option,
+                  price:product.price, priceLabel:product.priceLabel, quantity:1});
+  writeCart(cart); renderCart();
+}
+function changeCartQuantity(key, delta) {
+  const cart = getCart(), item = cart.find(entry => entry.key === key);
+  if (!item) return;
+  item.quantity += delta;
+  writeCart(cart.filter(entry => entry.quantity > 0)); renderCart();
+}
+function renderCart() {
+  const host = document.getElementById("cartContents");
+  if (!host) return;
+  let cart = getCart();
+  const validIds = new Set(shopProducts.map(product => product.id));
+  cart = cart.filter(item => validIds.has(item.productId)); // remove old pantry items from saved carts
+  writeCart(cart);
+  document.getElementById("cartCheckout").classList.toggle("hidden", cart.length === 0);
+  if (!cart.length) { host.innerHTML = '<p>Your craft cart is empty. Add a handmade item from the shop.</p>'; return; }
+  const total = cart.reduce((sum,item) => sum + (Number(item.price)||0)*(Number(item.quantity)||1), 0);
+  host.innerHTML = cart.map(item => `
+    <div class="result" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.category||"Craft")} · ${escapeHTML(item.option)}</small>
+      <small class="cart-line-price">₹${(Number(item.price)||0).toLocaleString("en-IN")} each</small></div>
+      <div><button class="join ghost" onclick="changeCartQuantity('${escapeHTML(item.key)}',-1)">−</button>
+      <strong>${Number(item.quantity)||1}</strong>
+      <button class="join ghost" onclick="changeCartQuantity('${escapeHTML(item.key)}',1)">+</button></div>
+    </div>`).join("") +
+    `<div class="result"><strong>Estimated subtotal: ₹${total.toLocaleString("en-IN")}</strong><small>Final amount and delivery charges are confirmed by the artisan.</small></div>`;
+}
+function findExperiences() {
+  const interest = document.getElementById("interest").value;
+  const city = document.getElementById("city").value.trim();
+  const guests = Math.max(1, Number(document.getElementById("groupSize").value)||1);
+  const notes = document.getElementById("notes").value.trim().toLowerCase();
+  const results = document.getElementById("matchResults");
+  let ranked = craftCategories.map(category => {
+    let score = (interest === "All" || category.name === interest) ? 5 : 0;
+    const words = notes.split(/[^a-z0-9]+/).filter(word => word.length > 3);
+    if (words.some(word => (category.name+" "+category.description+" "+category.experienceDetail+" "+
+        category.products.map(p=>p.name+" "+p.detail).join(" ")).toLowerCase().includes(word))) score += 4;
+    return {category,score};
+  }).sort((a,b)=>b.score-a.score);
+  const chosen = ranked.filter(item=>item.score>0).slice(0, interest==="All" ? 4 : 3);
+  const matches = chosen.length ? chosen : ranked.slice(0,3);
+  results.innerHTML = `<div class="match-card"><strong>Suggestions for ${guests} guest(s)${city ? " in "+escapeHTML(city) : ""}</strong><p>These are sample craft matches, not confirmed local availability.</p></div>` +
+    matches.map(item=>`<div class="match-card">
+      <span class="craft-tag">${escapeHTML(item.category.name)}</span>
+      <h3>${item.category.icon} ${escapeHTML(item.category.experience)}</h3>
+      <p>${escapeHTML(item.category.experienceDetail)}</p>
+      <button class="btn" onclick="bookCraftExperience('${escapeHTML(item.category.experience)}')">Request this experience ↗</button>
+      <button class="btn secondary" onclick="document.getElementById('craftFilter').value='${escapeHTML(item.category.name)}';showPage('shop');renderShop();">Shop this craft</button>
+    </div>`).join("");
+}
+
+async function submitOrder() {
+  const result = document.getElementById("orderResult");
+  const cart = getCart();
+  if (!activeUser) { result.innerHTML = '<div class="result">Please log in or create an account before sending an order request.</div>'; openAuth("login"); return; }
+  if (!cart.length) return;
+  const name = document.getElementById("orderName").value.trim() || activeProfile?.full_name || "";
+  const email = document.getElementById("orderEmail").value.trim() || activeUser.email || "";
+  const city = document.getElementById("orderCity").value.trim();
+  const address = document.getElementById("orderAddress").value.trim();
+  if (!name || !email || !city || !address) { result.innerHTML = '<div class="result">Please enter your name, email, city, and delivery address.</div>'; return; }
+  const safeItems = cart.map(item => ({ product_id: item.productId, category: item.category, name: item.name, option: item.option, unit_price_inr: Number(item.price) || 0, quantity: Math.max(1, Number(item.quantity) || 1) }));
+  const { error } = await db.from("orders").insert({
+    user_id: activeUser.id, customer_name: name, customer_email: email,
+    city, address, items: safeItems, status: "New"
+  });
+  if (error) { result.innerHTML = `<div class="result">Could not send your order: ${escapeHTML(error.message)}</div>`; return; }
+  writeCart([]); renderCart();
+  result.innerHTML = '<div class="result"><strong>Order request sent!</strong><small>Your request has been saved to ROOTSORA. The owner will confirm pricing, stock, and delivery.</small></div>';
+}
+
+function statusControl(table, id, status, label) {
+  const choices = ["New", "Under review", "Confirmed", "Completed", "Cancelled"];
+  return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><label>${label} status</label><select id="${table}-status-${id}" style="width:auto;min-width:150px;margin:0">${choices.map(choice => `<option ${choice === status ? "selected" : ""}>${choice}</option>`).join("")}</select><button class="join" onclick="updateRequestStatus('${table}','${id}')">Save status</button></div>`;
+}
+async function updateRequestStatus(table, id) {
+  if (activeProfile?.role !== "admin") return alert("Admin access required.");
+  const status = document.getElementById(`${table}-status-${id}`).value;
+  const { error } = await db.from(table).update({ status }).eq("id", id);
+  if (error) { alert("Could not update status: " + error.message); return; }
+  renderAdminDashboard();
+}
+async function renderAdminDashboard() {
+  if (activeProfile?.role !== "admin") return;
+  const bookingHost = document.getElementById("adminBookings");
+  const orderHost = document.getElementById("adminOrders");
+  bookingHost.innerHTML = '<p>Loading bookings…</p>';
+  orderHost.innerHTML = '<p>Loading orders…</p>';
+  const [bookingResult, orderResult] = await Promise.all([
+    db.from("bookings").select("id, experience, customer_name, customer_email, booking_date, guests, status, created_at").order("created_at", { ascending: false }),
+    db.from("orders").select("id, customer_name, customer_email, city, address, items, status, created_at").order("created_at", { ascending: false })
+  ]);
+  if (bookingResult.error) bookingHost.innerHTML = `<div class="result">Could not load bookings: ${escapeHTML(bookingResult.error.message)}</div>`;
+  else bookingHost.innerHTML = bookingResult.data.length ? bookingResult.data.map(item => `<div class="result"><strong>${escapeHTML(item.experience)}</strong><small>${escapeHTML(item.customer_name)} · ${escapeHTML(item.customer_email)} · ${Number(item.guests)} guest(s) · ${escapeHTML(item.booking_date)}</small><small>Received: ${new Date(item.created_at).toLocaleString()}</small>${statusControl("bookings", item.id, item.status || "New", "Booking")}</div>`).join("") : '<p>No booking requests yet.</p>';
+  if (orderResult.error) orderHost.innerHTML = `<div class="result">Could not load orders: ${escapeHTML(orderResult.error.message)}</div>`;
+  else orderHost.innerHTML = orderResult.data.length ? orderResult.data.map(order => `<div class="result"><strong>Order request · ${escapeHTML(order.customer_name)}</strong><small>${escapeHTML(order.customer_email)} · ${escapeHTML(order.city)} · ${escapeHTML(order.address)}</small>${(Array.isArray(order.items) ? order.items : []).map(item => `<small>• ${escapeHTML(item.name)} (${escapeHTML(item.category || "Craft")}) — ${escapeHTML(item.option)} × ${Number(item.quantity) || 1} · indicative ₹${Number(item.unit_price_inr || 0).toLocaleString("en-IN")} each</small>`).join("")}<small>Received: ${new Date(order.created_at).toLocaleString()}</small>${statusControl("orders", order.id, order.status || "New", "Order")}</div>`).join("") : '<p>No shop order requests yet.</p>';
+}
+
+if (db) {
+  db.auth.onAuthStateChange((_event, session) => {
+    // Defer network profile lookup to avoid doing Supabase calls inside the auth callback lock.
+    setTimeout(() => refreshAuthUI(), 0);
+  });
+}
+renderCraftExperiences();
+renderShop();
+refreshAuthUI().catch(error => console.error("ROOTSORA startup:", error.message));
+</script>
+
+</body>
+</html>
